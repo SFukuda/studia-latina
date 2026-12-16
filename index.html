@@ -84,7 +84,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=(s,strict)=>{let a=s.trim().toLowerCase().normalize('NFD');const variable=a.match(/^(ego|mihi|tibi|sibi)[\u0304\u0306\u1dcb\u1dcc]*$/);if(variable)return (variable[1]+'\u0304\u0306').normalize('NFC');return (strict?a:a.replace(/\u0304/g,'')).normalize('NFC')};
 const uniq=a=>[...new Set(a)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let mode=0,selected=data.map(a=>a.map(x=>x.la)),dirs=['ja','ja','ja','ja'],scopes=['0','all','all','all'],gender='all',count=10,strict=false,sessionStrict=false,queue=[],history=[],idx=0,started=false,answered=false;
+let mode=0,selected=data.map(()=>[]),dirs=['ja','ja','ja','ja'],scopes=['0','all','all','all'],gender='all',count=10,strict=false,sessionStrict=false,queue=[],history=[],idx=0,started=false,answered=false;
 function opts(a,v){return a.map(([k,l])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}
 const hasGender=(m,x)=>m===2||(m===3&&x.forms.length===6);
 function records(x){return x.forms.flatMap((a,t)=>{

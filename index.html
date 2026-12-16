@@ -122,33 +122,31 @@ function bindMacronPad(root,answer){
   const remember=()=>{start=answer.selectionStart??answer.value.length;end=answer.selectionEnd??start;};
   const insert=(text)=>{
     if(!answer.isConnected||answer.disabled)return;
+    if(document.activeElement!==answer)answer.focus({preventScroll:true});
     const a=Math.min(start,answer.value.length),b=Math.min(end,answer.value.length);
-    answer.focus();answer.setRangeText(text,a,b,'end');remember();
+    answer.setRangeText(text,a,b,'end');remember();
     answer.dispatchEvent(new Event('input',{bubbles:true}));
   };
   const flush=()=>{
     clearTimeout(flushTimer);flushTimer=null;
-    if(!pending.length||composing)return;
+    if(!pending.length||composing||!answer.isConnected)return;
     remember();const text=pending.join('');pending=[];insert(text);
+    const hint=root.querySelector('.macron-hint');if(hint)hint.textContent='長音記号の入力補助';
   };
   answer.addEventListener('compositionstart',()=>{composing=true;});
   answer.addEventListener('compositionend',()=>{composing=false;remember();if(pending.length){clearTimeout(flushTimer);flushTimer=setTimeout(flush,0);}});
   answer.addEventListener('input',e=>{remember();if(e.isComposing)composing=true;});
-  for(const event of ['select','keyup','click','blur','focus'])answer.addEventListener(event,remember);
+  for(const event of ['select','keyup','click','focus'])answer.addEventListener(event,remember);
   root.querySelectorAll('[data-macron]').forEach(key=>{
-    key.addEventListener('pointerdown',e=>{if(document.activeElement===answer)remember();e.preventDefault();});
+    const keepFocus=e=>{if(document.activeElement===answer){remember();e.preventDefault();}};
+    key.addEventListener('pointerdown',keepFocus);
+    key.addEventListener('mousedown',keepFocus);
     key.addEventListener('click',()=>{
       if(document.activeElement===answer)remember();
       if(composing||pending.length){
         pending.push(key.dataset.macron);
-        // End the native IME session before touching the input value.
-        if(composing){answer.blur();}
-        clearTimeout(flushTimer);
-        flushTimer=setTimeout(()=>{
-          // Some mobile keyboards omit compositionend when the field blurs.
-          if(document.activeElement!==answer)composing=false;
-          flush();
-        },50);
+        if(composing){const hint=root.querySelector('.macron-hint');if(hint)hint.textContent='変換を確定すると長母音が入力されます';}
+        else{clearTimeout(flushTimer);flushTimer=setTimeout(flush,0);}
         return;
       }
       insert(key.dataset.macron);

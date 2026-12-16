@@ -35,12 +35,12 @@ const nouns=[
 ['lēx','法律','第3変化・女性','lēx lēx lēgis lēgī lēgem lēge','lēgēs lēgēs lēgum lēgibus lēgēs lēgibus'],
 ['labor','労働・苦労','第3変化・男性（子音幹）','labor labor labōris labōrī labōrem labōre','labōrēs labōrēs labōrum labōribus labōrēs labōribus'],
 ['flūmen','川','第3変化・中性（子音幹）','flūmen flūmen flūminis flūminī flūmen flūmine','flūmina flūmina flūminum flūminibus flūmina flūminibus'],
-['turris','塔','第3変化・女性（i幹）','turris turris turris turrī turrim turrī','turrēs turrēs turrium turribus turrīs/turrēs turribus'],
-['Tiberis','ティベリス川','第3変化・男性（i幹・固有名詞）','Tiberis Tiberis Tiberis Tiberī Tiberim Tiberī','— — — — — —'],
-['mare','海','第3変化・中性（i幹）','mare mare maris marī mare marī','maria maria marium maribus maria maribus'],
-['cīvis','市民','第3変化・男性／女性（混合型）','cīvis cīvis cīvis cīvī cīvem cīve/cīvī','cīvēs cīvēs cīvium cīvibus cīvēs/cīvīs cīvibus'],
-['urbs','都市','第3変化・女性（混合型）','urbs urbs urbis urbī urbem urbe','urbēs urbēs urbium urbibus urbēs/urbīs urbibus'],
-['os','骨','第3変化・中性（混合型）','os os ossis ossī os osse','ossa ossa ossium ossibus ossa ossibus']];
+['turris','塔','第3変化・女性（純粋i幹）','turris turris turris turrī turrim turrī','turrēs turrēs turrium turribus turrīs/turrēs turribus'],
+['Tiberis','ティベリス川','第3変化・男性（純粋i幹・固有名詞）','Tiberis Tiberis Tiberis Tiberī Tiberim Tiberī','— — — — — —'],
+['mare','海','第3変化・中性（純粋i幹）','mare mare maris marī mare marī','maria maria marium maribus maria maribus'],
+['cīvis','市民','第3変化・男性／女性（混合i幹）','cīvis cīvis cīvis cīvī cīvem cīve/cīvī','cīvēs cīvēs cīvium cīvibus cīvēs/cīvīs cīvibus'],
+['urbs','都市','第3変化・女性（混合i幹）','urbs urbs urbis urbī urbem urbe','urbēs urbēs urbium urbibus urbēs/urbīs urbibus'],
+['os','骨','第3変化・中性（混合i幹）','os os ossis ossī os osse','ossa ossa ossium ossibus ossa ossibus']];
 const verbs=[
 ['amō','愛する','第1活用','amō amās amat amāmus amātis amant','amābam amābās amābat amābāmus amābātis amābant','amābō amābis amābit amābimus amābitis amābunt','amāvī amāvistī amāvit amāvimus amāvistis amāvērunt/amāvēre', 'amāre'],
 ['moneō','警告する','第2活用','moneō monēs monet monēmus monētis monent','monēbam monēbās monēbat monēbāmus monēbātis monēbant','monēbō monēbis monēbit monēbimus monēbitis monēbunt','monuī monuistī monuit monuimus monuistis monuērunt/monuēre', 'monēre'],
@@ -86,7 +86,7 @@ if(wrong.length>=2)out.push({head:x.la,sub:x.ja+'・'+x.type,prompt:r.label,answ
 }
 }else{let map=new Map();rs.forEach(r=>r.forms.forEach(form=>{let k=norm(form,true);if(!map.has(k))map.set(k,{form,labels:[]});map.get(k).labels.push(r.label)}));let groups=[...map.values()];groups.forEach(g=>{let answer=uniq(g.labels).join(' ／ ');if(dirs[mode]==='multi'){out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:mode===2?'該当する性・数・格をすべて選択してください。':'該当する格・数をすべて選択してください。',answer,multi:rs.map(r=>r.label),x,mode,rs,g});return;}let wrong=uniq(groups.filter(h=>h!==g).map(h=>uniq(h.labels).join(' ／ '))).filter(s=>s!==answer);if(wrong.length<3)wrong=uniq([...wrong,...rs.map(r=>r.label).filter(s=>!g.labels.includes(s))]).filter(s=>s!==answer);if(wrong.length<3)return;out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:mode===0?'該当する時制・人称・数、または不定法は？':mode===2?'該当する性・数・格は？':'該当する格・数は？',answer,choices:sh([answer,...sh(wrong).slice(0,3)]),x,mode,rs,g});});}}return out}
 function tabs(){$('tabs').innerHTML=modes.map((m,i)=>`<button type="button" data-mode="${i}" aria-pressed="${mode===i}" class="${mode===i?'active':''}">${m}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;started=false;queue=[];history=[];idx=0;tabs();settings();render()})}
-const nounGroups=[['第1変化',['fābula']],['第2変化',['dominus','oppidum','puer','ager','deus']],['第3変化・子音幹',['lēx','labor','flūmen']],['第3変化・i幹',['turris','Tiberis','mare']],['第3変化・混合型',['cīvis','urbs','os']]];
+const nounGroups=[['第1変化',['fābula']],['第2変化',['dominus','oppidum','puer','ager','deus']],['第3変化・子音幹',['lēx','labor','flūmen']],['第3変化・純粋i幹',['turris','Tiberis','mare']],['第3変化・混合i幹',['cīvis','urbs','os']]];
 function wordButton(x){return `<button type="button" data-word="${esc(x.la)}" style="font-family:Georgia,serif;font-size:17px">${esc(x.la)}${mode===2&&x.la!=='bonus'?'（'+esc(x.type.split('（')[0])+'）':''}</button>`}
 function wordList(){return mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div class="word-buttons">${words.map(w=>wordButton(data[1].find(x=>x.la===w))).join('')}</div></div>`).join(''):`<div class="word-buttons">${data[mode].map(wordButton).join('')}</div>`}
 function wordOverview(){return mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div lang="la">${words.join(' ／ ')}</div></div>`).join(''):data[mode].map(x=>x.la).join(' ／ ')}

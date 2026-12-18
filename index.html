@@ -43,7 +43,7 @@
     style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">
     <h2 id="contact-title" style="font-size:14px;margin:0 0 8px">お問い合わせ</h2>
     <p>本ツールの文法・語形等の誤り、不具合、改善に関するご意見・ご提案をお寄せください。</p>
-    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScmb5F_WvnbNv-eE1Tg3ZzVahyXQ3MaQKX-f7Vo1YOj4G81pw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">お問い合わせフォーム（Googleフォーム）</a></p>
+    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScmb5F_WvnbNv-eE1Tg3ZzVahyXQ3MaQKX-f7Vo1YOj4G81pw/viewform" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">お問い合わせフォーム（Googleフォーム）</a></p>
     <p style="font-size:11px;opacity:.8">※すべてのお問い合わせへの回答をお約束するものではありません。</p>
   </section>
   <p style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:12px">制作者：<span lang="la">S. Fukudius</span></p>
@@ -111,7 +111,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=(s,strict)=>{let a=s.trim().toLowerCase().normalize('NFD');const variable=a.match(/^(ego|mihi|tibi|sibi)[\u0304\u0306\u1dcb\u1dcc]*$/);if(variable)return (variable[1]+'\u0304\u0306').normalize('NFC');return (strict?a:a.replace(/\u0304/g,'')).normalize('NFC')};
 const uniq=a=>[...new Set(a)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let mode=0,selected=data.map(a=>a.length?[a[0].la]:[]),dirs=['ja','ja','ja','ja'],scopes=['0','all','all','all'],gender='all',count=10,strict=true,sessionStrict=true,queue=[],history=[],idx=0,started=false,answered=false;
+let mode=0,selected=data.map(a=>a.length?[a[0].la]:[]),dirs=['ja','ja','ja','ja'],scopes=['0','all','all','all'],gender='all',count=10,strict=true,sessionStrict=true,queue=[],answerHistory=[],idx=0,started=false,answered=false;
 function opts(a,v){return a.map(([k,l])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}
 const hasGender=(m,x)=>m===2||(m===3&&x.forms.length===6);
 function records(x){return x.forms.flatMap((a,t)=>{
@@ -131,7 +131,7 @@ const wrong=[...sh(candidates),...sh(extra)].slice(0,3).map(k=>x.forms.flat(2).f
 if(wrong.length>=2)out.push({head:x.la,sub:x.ja+'・'+x.type,prompt:r.label,answer,accepted:r.forms,x,mode,rs,choices:sh([answer,...wrong]),forwardChoice:true});
 }
 }else{let map=new Map();rs.forEach(r=>r.forms.forEach(form=>{let k=norm(form,true);if(!map.has(k))map.set(k,{form,labels:[]});map.get(k).labels.push(r.label)}));let groups=[...map.values()];groups.forEach(g=>{let answer=uniq(g.labels).join(' ／ ');if(dirs[mode]==='multi'){out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:mode===0?'該当する時制・人称・数、または不定法をすべて選択してください。':hasGender(mode,x)?'該当する性・数・格をすべて選択してください。':'該当する格・数をすべて選択してください。',answer,multi:rs.map(r=>r.label),x,mode,rs,g});return;}let wrong=uniq(groups.filter(h=>h!==g).map(h=>uniq(h.labels).join(' ／ '))).filter(s=>s!==answer);if(wrong.length<3)wrong=uniq([...wrong,...rs.map(r=>r.label).filter(s=>!g.labels.includes(s))]).filter(s=>s!==answer);if(wrong.length<3)return;out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:mode===0?'該当する時制・人称・数、または不定法は？':hasGender(mode,x)?'該当する性・数・格は？':'該当する格・数は？',answer,choices:sh([answer,...sh(wrong).slice(0,3)]),x,mode,rs,g});});}}return out}
-function tabs(){$('tabs').innerHTML=modes.map((m,i)=>`<button type="button" data-mode="${i}" aria-pressed="${mode===i}" class="${mode===i?'active':''}">${m}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const nextMode=+b.dataset.mode;if(nextMode===mode)return;if(started&&idx<queue.length&&history.length<queue.length&&!window.confirm('現在のテストを終了しますか？\n実施中のテストと解答履歴は消去されます。'))return;mode=nextMode;started=false;queue=[];history=[];idx=0;answered=false;tabs();settings();render()})}
+function tabs(){$('tabs').innerHTML=modes.map((m,i)=>`<button type="button" data-mode="${i}" aria-pressed="${mode===i}" class="${mode===i?'active':''}">${m}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const nextMode=+b.dataset.mode;if(nextMode===mode)return;if(started&&idx<queue.length&&answerHistory.length<queue.length&&!window.confirm('現在のテストを終了しますか？\n実施中のテストと解答履歴は消去されます。'))return;mode=nextMode;started=false;queue=[];answerHistory=[];idx=0;answered=false;tabs();settings();render()})}
 const nounGroups=[['第1変化',['fābula']],['第2変化',['dominus','oppidum','puer','ager','deus']],['第3変化・子音幹',['lēx','labor','flūmen']],['第3変化・純粋i幹',['turris','Tiberis','mare']],['第3変化・混合i幹',['cīvis','urbs','os']]];
 function wordButton(x){return `<button type="button" data-word="${esc(x.la)}" style="font-family:Georgia,serif;font-size:17px">${esc(x.la)}${mode===2&&x.la!=='bonus'?'（'+esc(x.type.split('（')[0])+'）':''}</button>`}
 function wordList(){return mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div class="word-buttons">${words.map(w=>wordButton(data[1].find(x=>x.la===w))).join('')}</div></div>`).join(''):`<div class="word-buttons">${data[mode].map(wordButton).join('')}</div>`}
@@ -139,8 +139,8 @@ function wordOverview(){return mode===1?nounGroups.map(([label,words])=>`<div cl
 function settings(){$('settings').innerHTML=`<div class="panel"><div class="small">出題する${mode===0?'動詞':mode===2?'形容詞':mode===3?'代名詞':'名詞'}を選択</div><div id="words">${wordList()}</div><div class="row"><button type="button" id="all">全選択</button><button type="button" id="none">全解除</button></div><label for="dir" class="small field">出題形式</label><select id="dir">${opts([['ja','語形を入力する'],['ja4','語形を選ぶ（選択式）'],['la',['時制・人称・数など','格・数','性・数・格','格・数・性など'][mode]+'を選ぶ（4択）'],['multi',['時制・人称・数など','格・数','性・数・格','格・数・性など'][mode]+'を選ぶ（一覧表・複数選択）']],dirs[mode])}</select><div class="row field"><div><label for="scope" class="small">${mode===0?'時制':'数'}</label><select id="scope">${opts(mode===0?[['all','全時制'],...times.map((t,i)=>[i,t])]:[['all','単数・複数'],[0,'単数のみ'],[1,'複数のみ']],scopes[mode])}</select></div><div><label for="count" class="small">問題数</label><select id="count">${opts([5,10,20,30,50,'all'].map(n=>[n,n==='all'?'全問題':n+'問']),count)}</select></div></div>${mode===2||mode===3?`<label for="gender" class="small">性</label><select id="gender">${opts([['all','全性'],...genders.map((g,i)=>[i,g])],gender)}</select>`:''}<label id="strictlabel"><input type="checkbox" id="strict" ${strict?'checked':''}> 長音記号を厳密に採点する</label><div id="note" class="small">選択式では常に長音記号を区別します。</div><div class="small" id="available"></div><button type="button" id="start" class="primary full">テストを開始</button></div>`;
 function update(){dirs[mode]=$('dir').value;if(mode!==0&&dirs[mode]==='multi'){$('scope').value='all';$('scope').disabled=true;}else{$('scope').disabled=false;scopes[mode]=$('scope').value;}if(mode===2||mode===3){$('gender').disabled=dirs[mode]==='multi';if(dirs[mode]==='multi')$('gender').value='all';else gender=$('gender').value;}count=$('count').value==='all'?'all':+$('count').value;strict=$('strict').checked;$('strictlabel').hidden=dirs[mode]!=='ja';$('note').hidden=dirs[mode]==='ja';$('words').querySelectorAll('button').forEach(b=>{let on=selected[mode].includes(b.dataset.word);b.className=on?'active':'';b.setAttribute('aria-pressed',on)});let n=pool().length;$('available').textContent='出題可能：'+n+'問'+(count!=='all'&&n<count?'（収録数が上限）':'');$('start').disabled=!n}
 $('words').querySelectorAll('button').forEach(b=>b.onclick=()=>{let a=selected[mode],w=b.dataset.word;selected[mode]=a.includes(w)?a.filter(x=>x!==w):[...a,w];update()});$('all').onclick=()=>{selected[mode]=data[mode].map(x=>x.la);update()};$('none').onclick=()=>{selected[mode]=[];update()};$('settings').querySelectorAll('select,input').forEach(el=>el.onchange=update);$('start').onclick=()=>{update();start()};update()}
-function start(retry){let p=sh(retry||pool());if(!retry)sessionStrict=strict;queue=p.slice(0,retry||count==='all'?p.length:count).map(q=>({...q,choices:q.choices?sh(q.choices):null}));idx=0;history=[];answered=false;started=true;$('settings-fold').open=false;render();if(queue.length)$('stats').scrollIntoView({block:'start',behavior:'auto'})}
-function grade(val,skip=false){if(answered||idx>=queue.length)return;if(!skip&&!val.trim()){let error=$('error');if(error)error.textContent=queue[idx].multi?'選択してください。':'解答を入力してください。';if($('answer'))$('answer').focus();return}let q=queue[idx];answered=true;let ok=!skip&&((q.choices||q.multi)?val===q.answer:q.accepted.some(a=>norm(a,sessionStrict)===norm(val,sessionStrict)));history.push({q,val,ok});render();$('next')?.focus({preventScroll:true})}
+function start(retry){let p=sh(retry||pool());if(!retry)sessionStrict=strict;queue=p.slice(0,retry||count==='all'?p.length:count).map(q=>({...q,choices:q.choices?sh(q.choices):null}));idx=0;answerHistory=[];answered=false;started=true;$('settings-fold').open=false;render();if(queue.length)$('stats').scrollIntoView({block:'start',behavior:'auto'})}
+function grade(val,skip=false){if(answered||idx>=queue.length)return;if(!skip&&!val.trim()){let error=$('error');if(error)error.textContent=queue[idx].multi?'選択してください。':'解答を入力してください。';if($('answer'))$('answer').focus();return}let q=queue[idx];answered=true;let ok=!skip&&((q.choices||q.multi)?val===q.answer:q.accepted.some(a=>norm(a,sessionStrict)===norm(val,sessionStrict)));answerHistory.push({q,val,ok});render();$('next')?.focus({preventScroll:true})}
 function ref(q){let labels=q.mode===0?times:hasGender(q.mode,q.x)?genders.flatMap(g=>['単数','複数'].map(n=>g+'・'+n)):['単数','複数'],ts=uniq(q.rs.map(r=>r.t)),rows=q.mode===0?(ts.includes(0)?persons:persons.slice(0,6)):cases;return '<table><tr><th>'+(q.mode===0?'人称・法':'格')+'</th>'+ts.map(t=>`<th>${labels[t]}</th>`).join('')+'</tr>'+rows.map((r,i)=>`<tr><td>${r}</td>${ts.map(t=>`<td>${(q.x.forms[t][i]||[]).join(' / ')||'—'}</td>`).join('')}</tr>`).join('')+'</table>'}
 function macronPad(){return '<div class="small macron-hint">長音記号の入力補助</div><div class="macron-pad" role="group" aria-label="長母音を入力">'+[...'āēīōūȳ'].map(c=>`<button type="button" data-macron="${c}" aria-label="${c} を入力">${c}</button>`).join('')+'</div>'}
 function bindMacronPad(root,answer){
@@ -190,11 +190,11 @@ function compactMulti(q,h){
 const nums=['単数','複数'];
 return `<table class="compact-multi" aria-label="性・数・格の複数選択"><colgroup><col class="case-col">${genders.map(()=>'<col><col>').join('')}</colgroup><thead><tr><th rowspan="2" scope="col">格</th>${genders.map(g=>`<th colspan="2" scope="colgroup" class="group-start">${g}</th>`).join('')}</tr><tr>${genders.map(()=>nums.map((n,j)=>`<th scope="col" class="${j===0?'group-start':''}">${n}</th>`).join('')).join('')}</tr></thead><tbody>${cases.map(c=>`<tr><th scope="row">${c}</th>${genders.map(g=>nums.map((n,j)=>{const a=g+'・'+n+'・'+c,mi=q.multi.indexOf(a),cl=j===0?'group-start':'';if(mi<0)return `<td class="${cl} absent">—</td>`;const checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<td class="${cl}"><label class="${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" aria-label="${esc(a)}" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}>${answered&&right?'<span class="mark" aria-hidden="true">✓</span>':''}</label></td>`}).join('')).join('')}</tr>`).join('')}</tbody></table>`;
 }
-function render(){let b=$('body'),total=history.length,correct=history.filter(h=>h.ok).length;$('stats').innerHTML=started&&queue.length?`<div class="row">${[['解答済み',total+'/'+queue.length],['正解数',correct],['正答率',(total?Math.round(correct/total*100):0)+'%']].map(([l,v])=>`<div class="stat"><div class="small">${l}</div><div class="num">${v}</div></div>`).join('')}</div><div class="track"><i style="width:${100*total/queue.length}%"></i></div>`:'';
+function render(){let b=$('body'),total=answerHistory.length,correct=answerHistory.filter(h=>h.ok).length;$('stats').innerHTML=started&&queue.length?`<div class="row">${[['解答済み',total+'/'+queue.length],['正解数',correct],['正答率',(total?Math.round(correct/total*100):0)+'%']].map(([l,v])=>`<div class="stat"><div class="small">${l}</div><div class="num">${v}</div></div>`).join('')}</div><div class="track"><i style="width:${100*total/queue.length}%"></i></div>`:'';
 if(!started){$('settings-fold').open=true;b.innerHTML=`<div class="panel"><b>${modes[mode]}</b><p class="small">${mode===0?'直説法の人称変化と現在不定法（規則動詞5語・不規則動詞4語）':mode===2?'男性・女性・中性の単数・複数6格（形容詞3語）':mode===3?'人称代名詞（egō̆・tū）、再帰代名詞（suī）、指示代名詞（is）の格変化':'単数・複数の6格（名詞15語）'}を練習します。${mode===3||mode===1?'存在しない格は出題しません。':''}</p><div>${wordOverview()}</div></div>`;return}
 if(!queue.length){$('settings-fold').open=true;b.innerHTML='<div class="panel">出題可能な問題がありません。</div>';return}
-if(idx>=queue.length){$('settings-fold').open=true;let wrong=history.filter(h=>!h.ok);b.innerHTML=`<div class="panel center"><div class="small">テスト終了</div><div class="word">${correct} / ${queue.length}</div><div>正答率 ${Math.round(correct/queue.length*100)}%</div><button type="button" id="again" class="primary full">新しいテスト</button>${wrong.length?`<button type="button" id="retry" class="full">間違えた問題を復習（${wrong.length}問）</button>`:''}</div><div class="panel"><b>解答履歴</b><table><tr><th>問題</th><th>解答</th><th>正解</th></tr>${history.map(h=>`<tr><td><span class="${h.ok?'good':'bad'}">${h.ok?'○':'×'}</span> ${esc(h.q.head)}<div class="small">${esc(h.q.x.la+'・'+h.q.prompt)}</div></td><td>${esc(h.val||'未回答')}</td><td>${esc(h.q.answer)}</td></tr>`).join('')}</table></div>`;$('again').onclick=()=>start();if(wrong.length)$('retry').onclick=()=>start(wrong.map(h=>h.q));return}
-let q=queue[idx],h=answered?history[total-1]:null;b.innerHTML=`<div class="panel"><div class="small">QUESTION ${idx+1} / ${queue.length}</div><div class="word" lang="la">${esc(q.head)}</div><div class="small center">${esc(q.sub)}</div><div class="center" style="margin:16px 0;font-weight:600">${esc(q.prompt)}</div>${q.multi?`${q.mode===0?verbMulti(q,h):hasGender(q.mode,q.x)?compactMulti(q,h):(hasGender(q.mode,q.x)?genders:['']).map((g,k)=>`<section>${g?`<h3 class="center">${g}</h3>`:''}<div class="multi-grid">${['単数','複数'].map((n,j)=>`<div><b>${n}</b>${cases.map((c,i)=>{let a=(hasGender(q.mode,q.x)?genders[k]+'・':'')+['単数','複数'][j]+'・'+c;let mi=q.multi.indexOf(a);if(mi<0)return `<label class="multi-item" style="opacity:.55">— ${c}（なし）</label>`;let checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<label class="multi-item ${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}> ${c}${answered&&right?' ✓':''}</label>`}).join('')}</div>`).join('')}</div></section>`).join('')}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`:q.choices?q.choices.map((a,i)=>`<button type="button" class="choice ${answered&&a===q.answer?'ok':answered&&a===h.val&&!h.ok?'ng':''}" data-i="${i}" ${answered?'disabled':''}>${i+1}. ${esc(a)}</button>`).join(''):`<input type="text" id="answer" aria-label="ラテン語の解答" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ラテン語を入力" value="${answered?esc(h.val):''}" ${answered?'disabled':''}>${answered?'':macronPad()}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`}${answered?`<div aria-live="polite" style="background:#8881;padding:12px;border-radius:8px;margin-top:12px"><b class="${h.ok?'good':'bad'}">${h.ok?'○ 正解':'× 不正解'}</b><div>正解：<b>${esc(q.answer)}</b></div>${q.accepted&&q.accepted.length>1?'<div class="small">別形：'+esc(q.accepted.join(' ／ '))+'（いずれも正しい語形）</div>':''}<details style="margin-top:8px"><summary>${q.mode===0?'動詞活用表':q.mode===2?'形容詞格変化表':q.mode===3?'代名詞格変化表':'名詞格変化表'}を確認</summary>${ref(q)}</details></div><button type="button" id="next" class="primary full">${idx+1===queue.length?'結果を見る':'次の問題'}</button>`:'<button type="button" id="skip" class="full">わからない（スキップ）</button>'}</div>`;
+if(idx>=queue.length){$('settings-fold').open=true;let wrong=answerHistory.filter(h=>!h.ok);b.innerHTML=`<div class="panel center"><div class="small">テスト終了</div><div class="word">${correct} / ${queue.length}</div><div>正答率 ${Math.round(correct/queue.length*100)}%</div><button type="button" id="again" class="primary full">新しいテスト</button>${wrong.length?`<button type="button" id="retry" class="full">間違えた問題を復習（${wrong.length}問）</button>`:''}</div><div class="panel"><b>解答履歴</b><table><tr><th>問題</th><th>解答</th><th>正解</th></tr>${answerHistory.map(h=>`<tr><td><span class="${h.ok?'good':'bad'}">${h.ok?'○':'×'}</span> ${esc(h.q.head)}<div class="small">${esc(h.q.x.la+'・'+h.q.prompt)}</div></td><td>${esc(h.val||'未回答')}</td><td>${esc(h.q.answer)}</td></tr>`).join('')}</table></div>`;$('again').onclick=()=>start();if(wrong.length)$('retry').onclick=()=>start(wrong.map(h=>h.q));return}
+let q=queue[idx],h=answered?answerHistory[total-1]:null;b.innerHTML=`<div class="panel"><div class="small">QUESTION ${idx+1} / ${queue.length}</div><div class="word" lang="la">${esc(q.head)}</div><div class="small center">${esc(q.sub)}</div><div class="center" style="margin:16px 0;font-weight:600">${esc(q.prompt)}</div>${q.multi?`${q.mode===0?verbMulti(q,h):hasGender(q.mode,q.x)?compactMulti(q,h):(hasGender(q.mode,q.x)?genders:['']).map((g,k)=>`<section>${g?`<h3 class="center">${g}</h3>`:''}<div class="multi-grid">${['単数','複数'].map((n,j)=>`<div><b>${n}</b>${cases.map((c,i)=>{let a=(hasGender(q.mode,q.x)?genders[k]+'・':'')+['単数','複数'][j]+'・'+c;let mi=q.multi.indexOf(a);if(mi<0)return `<label class="multi-item" style="opacity:.55">— ${c}（なし）</label>`;let checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<label class="multi-item ${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}> ${c}${answered&&right?' ✓':''}</label>`}).join('')}</div>`).join('')}</div></section>`).join('')}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`:q.choices?q.choices.map((a,i)=>`<button type="button" class="choice ${answered&&a===q.answer?'ok':answered&&a===h.val&&!h.ok?'ng':''}" data-i="${i}" ${answered?'disabled':''}>${i+1}. ${esc(a)}</button>`).join(''):`<input type="text" id="answer" aria-label="ラテン語の解答" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ラテン語を入力" value="${answered?esc(h.val):''}" ${answered?'disabled':''}>${answered?'':macronPad()}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`}${answered?`<div aria-live="polite" style="background:#8881;padding:12px;border-radius:8px;margin-top:12px"><b class="${h.ok?'good':'bad'}">${h.ok?'○ 正解':'× 不正解'}</b><div>正解：<b>${esc(q.answer)}</b></div>${q.accepted&&q.accepted.length>1?'<div class="small">別形：'+esc(q.accepted.join(' ／ '))+'（いずれも正しい語形）</div>':''}<details style="margin-top:8px"><summary>${q.mode===0?'動詞活用表':q.mode===2?'形容詞格変化表':q.mode===3?'代名詞格変化表':'名詞格変化表'}を確認</summary>${ref(q)}</details></div><button type="button" id="next" class="primary full">${idx+1===queue.length?'結果を見る':'次の問題'}</button>`:'<button type="button" id="skip" class="full">わからない（スキップ）</button>'}</div>`;
 if(answered){$('next').onclick=()=>{idx++;answered=false;render();const answer=$('answer');if(answer&&!answer.disabled)answer.focus({preventScroll:true});else if(idx>=queue.length)$('again')?.focus({preventScroll:true})};}else{b.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>grade(q.choices[+el.dataset.i]));const answer=$('answer'),button=$('grade');if(q.multi&&button){button.onclick=()=>{let chosen=[...b.querySelectorAll('[data-multi]:checked')].map(el=>+el.dataset.multi).sort((a,b)=>a-b).map(i=>q.multi[i]);grade(chosen.join(' ／ '));};b.querySelectorAll('[data-multi]').forEach(el=>el.onchange=()=>{$('error').textContent='';});}if(answer&&button){const imeBusy=bindMacronPad(b,answer);const submitAnswer=()=>{if(!imeBusy())grade(answer.value)};button.onclick=submitAnswer;answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!imeBusy()){e.preventDefault();submitAnswer()}});answer.addEventListener('input',()=>{$('error').textContent=''})}$('skip').onclick=()=>grade('',true)}}
 function fixQuantity(root){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
@@ -204,5 +204,99 @@ function fixQuantity(root){
 const originalSettings=settings,originalRender=render;
 settings=function(){originalSettings();fixQuantity($('settings'))};
 render=function(){originalRender();fixQuantity($('body'))};
+
+// Structural validation for future vocabulary additions. Does not verify Latin grammar.
+function validateStudyData(){
+  const errors=[];
+  const fail=(where,message)=>errors.push(`${where}: ${message}`);
+  const sources=[verbs,nouns,adjectives,pronouns];
+  const formPattern=/^[a-z]+(?:[\u0304\u0306][a-z]*)*$/i;
+  for(const [m,entries] of sources.entries()){
+    const seen=new Set();
+    for(const [index,entry] of entries.entries()){
+      const where=`${modes[m]} #${index+1}`;
+      if(!Array.isArray(entry)){fail(where,'配列ではありません');continue;}
+      const [la,ja,type,...rows]=entry;
+      const label=where+' '+la;
+      if([la,ja,type].some(v=>typeof v!=='string'||!v.trim()))fail(label,'見出し語・意味・分類が不足');
+      if(typeof la==='string'){
+        const key=la.normalize('NFC').toLowerCase();
+        if(seen.has(key))fail(label,'見出し語の重複');
+        seen.add(key);
+      }
+      const allowed=m===0?[5]:m===1?[2]:m===2?[6]:[2,6];
+      if(!allowed.includes(rows.length))fail(label,'語形行数が不正: '+rows.length);
+      for(const [r,row] of rows.entries()){
+        const rowLabel=label+' 行'+(r+1);
+        const expected=m===0&&r===4?1:6;
+        if(typeof row!=='string'){fail(rowLabel,'語形行が文字列ではありません');continue;}
+        const cells=row.split(' ');
+        if(cells.length!==expected)fail(rowLabel,`語形数 ${cells.length}（期待値 ${expected}）`);
+        for(const [c,cell] of cells.entries()){
+          const pos=rowLabel+' 列'+(c+1);
+          const absent=m===1&&la==='Tiberis'&&r===1||m===3&&(la==='egō̆'&&c===1||la==='suī'&&c<2||rows.length===6&&c===1);
+          if(cell==='—'){if(!absent)fail(pos,'想定外の欠損格');continue;}
+          if(absent)fail(pos,'存在しない格に語形があります');
+          const variants=cell.split('/');
+          const keys=new Set();
+          for(const v of variants){
+            if(!formPattern.test(v.normalize('NFD')))fail(pos,'語形の文字または異形区切りが不正: '+v);
+            const key=norm(v,true);
+            if(keys.has(key))fail(pos,'異形の重複: '+v);
+            keys.add(key);
+          }
+        }
+      }
+    }
+  }
+  const grouped=nounGroups.flatMap(g=>g[1]);
+  for(const n of nouns)if(grouped.filter(w=>w===n[0]).length!==1)fail(n[0],'名詞グループへの登録数が1ではありません');
+  for(const w of grouped)if(!nouns.some(n=>n[0]===w))fail(w,'名詞グループに未登録の見出し語');
+  return errors;
+}
+function validateQuestionPool(){
+  const errors=[];
+  const saved={mode,selected,dirs,scopes,gender};
+  let checked=0;
+  try{
+    selected=data.map(a=>a.map(x=>x.la));
+    dirs=[...dirs];scopes=[...scopes];gender='all';
+    for(mode=0;mode<data.length;mode++){
+      for(const scope of ['all',...(mode===0?['0','1','2','3']:['0','1'])]){
+        for(const dir of ['ja','ja4','la','multi']){
+          if(mode!==0&&dir==='multi'&&scope!=='all')continue;
+          scopes[mode]=scope;dirs[mode]=dir;
+          for(const q of pool()){
+            checked++;
+            const label=`${modes[mode]} / ${scope} / ${dir} / ${q.head} / ${q.prompt}`;
+            if(!q.answer)errors.push(label+': 正解なし');
+            if(q.choices){
+              if(!q.choices.includes(q.answer)||new Set(q.choices).size!==q.choices.length||q.choices.length<3||q.choices.length>4)errors.push(label+': 選択肢が不正');
+              if(q.forwardChoice&&q.choices.filter(c=>q.accepted.some(a=>norm(a,true)===norm(c,true))).length!==1)errors.push(label+': 正解となる異形が誤答に混入');
+            }
+            if(q.g){
+              const expected=uniq(q.rs.filter(r=>r.forms.some(f=>norm(f,true)===norm(q.head,true))).map(r=>r.label));
+              const actual=q.answer.split(' ／ ');
+              if(expected.length!==actual.length||expected.some(v=>!actual.includes(v)))errors.push(label+': 文法属性の正解が不一致');
+              if(q.multi&&actual.some(v=>!q.multi.includes(v)))errors.push(label+': 正解が選択表にありません');
+            }
+          }
+        }
+      }
+    }
+  }finally{({mode,selected,dirs,scopes,gender}=saved);}
+  return {errors,checked};
+}
+// Run structural checks at startup; run the larger quiz audit on demand via DevTools.
+function runStudyValidation(){
+  const errors=validateStudyData();
+  const result=errors.length?{errors,checked:0}:validateQuestionPool();
+  if(result.errors.length)console.error('Studia Latīna データ検証:',result.errors);
+  else console.info('Studia Latīna データ検証: 正常',result.checked+'問');
+  return result;
+}
+const studyDataErrors=validateStudyData();
+if(studyDataErrors.length)console.error('Studia Latīna データ検証:',studyDataErrors);
+
 tabs();settings();render();
 </script></body></html>

@@ -70,42 +70,289 @@ const cases=['主格','呼格','属格','与格','対格','奪格'];
 const persons=['1人称単数','2人称単数','3人称単数','1人称複数','2人称複数','3人称複数','不定法'];
 const times=['現在','未完了過去','未来','完了'];
 const nouns=[
-['fābula','物語','第1変化・女性','fābula fābula fābulae fābulae fābulam fābulā','fābulae fābulae fābulārum fābulīs fābulās fābulīs'],
-['dominus','主人','第2変化・男性','dominus domine dominī dominō dominum dominō','dominī dominī dominōrum dominīs dominōs dominīs'],
-['oppidum','町','第2変化・中性','oppidum oppidum oppidī oppidō oppidum oppidō','oppida oppida oppidōrum oppidīs oppida oppidīs'],
-['puer','少年','第2変化・男性','puer puer puerī puerō puerum puerō','puerī puerī puerōrum puerīs puerōs puerīs'],
-['ager','畑','第2変化・男性','ager ager agrī agrō agrum agrō','agrī agrī agrōrum agrīs agrōs agrīs'],
-['deus','神','第2変化・男性（特殊変化）','deus dīve/deus deī deō deum deō','deī/diī/dī deī/diī/dī deōrum/deum deīs/diīs/dīs deōs deīs/diīs/dīs'],
-['lēx','法律','第3変化・女性','lēx lēx lēgis lēgī lēgem lēge','lēgēs lēgēs lēgum lēgibus lēgēs lēgibus'],
-['labor','労働・苦労','第3変化・男性（子音幹）','labor labor labōris labōrī labōrem labōre','labōrēs labōrēs labōrum labōribus labōrēs labōribus'],
-['flūmen','川','第3変化・中性（子音幹）','flūmen flūmen flūminis flūminī flūmen flūmine','flūmina flūmina flūminum flūminibus flūmina flūminibus'],
-['turris','塔','第3変化・女性（純粋i幹）','turris turris turris turrī turrim turrī','turrēs turrēs turrium turribus turrīs/turrēs turribus'],
-['Tiberis','ティベリス川','第3変化・男性（純粋i幹・固有名詞）','Tiberis Tiberis Tiberis Tiberī Tiberim Tiberī','— — — — — —'],
-['mare','海','第3変化・中性（純粋i幹）','mare mare maris marī mare marī','maria maria marium maribus maria maribus'],
-['cīvis','市民','第3変化・男性／女性（混合i幹）','cīvis cīvis cīvis cīvī cīvem cīve/cīvī','cīvēs cīvēs cīvium cīvibus cīvēs/cīvīs cīvibus'],
-['urbs','都市','第3変化・女性（混合i幹）','urbs urbs urbis urbī urbem urbe','urbēs urbēs urbium urbibus urbēs/urbīs urbibus'],
-['os','骨','第3変化・中性（混合i幹）','os os ossis ossī os osse','ossa ossa ossium ossibus ossa ossibus']];
+  {
+    la: "fābula", ja: "物語", type: "第1変化・女性", pos: "noun", gendered: false,
+    forms: {
+      singular: "fābula fābula fābulae fābulae fābulam fābulā",
+      plural: "fābulae fābulae fābulārum fābulīs fābulās fābulīs"
+    }
+  },
+  {
+    la: "dominus", ja: "主人", type: "第2変化・男性", pos: "noun", gendered: false,
+    forms: {
+      singular: "dominus domine dominī dominō dominum dominō",
+      plural: "dominī dominī dominōrum dominīs dominōs dominīs"
+    }
+  },
+  {
+    la: "oppidum", ja: "町", type: "第2変化・中性", pos: "noun", gendered: false,
+    forms: {
+      singular: "oppidum oppidum oppidī oppidō oppidum oppidō",
+      plural: "oppida oppida oppidōrum oppidīs oppida oppidīs"
+    }
+  },
+  {
+    la: "puer", ja: "少年", type: "第2変化・男性", pos: "noun", gendered: false,
+    forms: {
+      singular: "puer puer puerī puerō puerum puerō",
+      plural: "puerī puerī puerōrum puerīs puerōs puerīs"
+    }
+  },
+  {
+    la: "ager", ja: "畑", type: "第2変化・男性", pos: "noun", gendered: false,
+    forms: {
+      singular: "ager ager agrī agrō agrum agrō",
+      plural: "agrī agrī agrōrum agrīs agrōs agrīs"
+    }
+  },
+  {
+    la: "deus", ja: "神", type: "第2変化・男性（特殊変化）", pos: "noun", gendered: false,
+    forms: {
+      singular: "deus dīve/deus deī deō deum deō",
+      plural: "deī/diī/dī deī/diī/dī deōrum/deum deīs/diīs/dīs deōs deīs/diīs/dīs"
+    }
+  },
+  {
+    la: "lēx", ja: "法律", type: "第3変化・女性", pos: "noun", gendered: false,
+    forms: {
+      singular: "lēx lēx lēgis lēgī lēgem lēge",
+      plural: "lēgēs lēgēs lēgum lēgibus lēgēs lēgibus"
+    }
+  },
+  {
+    la: "labor", ja: "労働・苦労", type: "第3変化・男性（子音幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "labor labor labōris labōrī labōrem labōre",
+      plural: "labōrēs labōrēs labōrum labōribus labōrēs labōribus"
+    }
+  },
+  {
+    la: "flūmen", ja: "川", type: "第3変化・中性（子音幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "flūmen flūmen flūminis flūminī flūmen flūmine",
+      plural: "flūmina flūmina flūminum flūminibus flūmina flūminibus"
+    }
+  },
+  {
+    la: "turris", ja: "塔", type: "第3変化・女性（純粋i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "turris turris turris turrī turrim turrī",
+      plural: "turrēs turrēs turrium turribus turrīs/turrēs turribus"
+    }
+  },
+  {
+    la: "Tiberis", ja: "ティベリス川", type: "第3変化・男性（純粋i幹・固有名詞）", pos: "noun", gendered: false,
+    forms: {
+      singular: "Tiberis Tiberis Tiberis Tiberī Tiberim Tiberī",
+      plural: "— — — — — —"
+    }
+  },
+  {
+    la: "mare", ja: "海", type: "第3変化・中性（純粋i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "mare mare maris marī mare marī",
+      plural: "maria maria marium maribus maria maribus"
+    }
+  },
+  {
+    la: "cīvis", ja: "市民", type: "第3変化・男性／女性（混合i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "cīvis cīvis cīvis cīvī cīvem cīve/cīvī",
+      plural: "cīvēs cīvēs cīvium cīvibus cīvēs/cīvīs cīvibus"
+    }
+  },
+  {
+    la: "urbs", ja: "都市", type: "第3変化・女性（混合i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "urbs urbs urbis urbī urbem urbe",
+      plural: "urbēs urbēs urbium urbibus urbēs/urbīs urbibus"
+    }
+  },
+  {
+    la: "os", ja: "骨", type: "第3変化・中性（混合i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "os os ossis ossī os osse",
+      plural: "ossa ossa ossium ossibus ossa ossibus"
+    }
+  }
+];
 const verbs=[
-['amō','愛する','第1活用','amō amās amat amāmus amātis amant','amābam amābās amābat amābāmus amābātis amābant','amābō amābis amābit amābimus amābitis amābunt','amāvī amāvistī amāvit amāvimus amāvistis amāvērunt/amāvēre', 'amāre'],
-['moneō','警告する','第2活用','moneō monēs monet monēmus monētis monent','monēbam monēbās monēbat monēbāmus monēbātis monēbant','monēbō monēbis monēbit monēbimus monēbitis monēbunt','monuī monuistī monuit monuimus monuistis monuērunt/monuēre', 'monēre'],
-['regō','支配する','第3活用','regō regis regit regimus regitis regunt','regēbam regēbās regēbat regēbāmus regēbātis regēbant','regam regēs reget regēmus regētis regent','rēxī rēxistī rēxit rēximus rēxistis rēxērunt/rēxēre', 'regere'],
-['capiō','捕らえる','第3活用変則型（3b）','capiō capis capit capimus capitis capiunt','capiēbam capiēbās capiēbat capiēbāmus capiēbātis capiēbant','capiam capiēs capiet capiēmus capiētis capient','cēpī cēpistī cēpit cēpimus cēpistis cēpērunt/cēpēre', 'capere'],
-['audiō','聞く','第4活用','audiō audīs audit audīmus audītis audiunt','audiēbam audiēbās audiēbat audiēbāmus audiēbātis audiēbant','audiam audiēs audiet audiēmus audiētis audient','audīvī audīvistī audīvit audīvimus audīvistis audīvērunt/audīvēre', 'audīre'],
-['sum','ある・いる','不規則動詞','sum es est sumus estis sunt','eram erās erat erāmus erātis erant','erō eris erit erimus eritis erunt','fuī fuistī fuit fuimus fuistis fuērunt/fuēre', 'esse'],
-['dō','与える','不規則動詞','dō dās dat damus datis dant','dabam dabās dabat dabāmus dabātis dabant','dabō dabis dabit dabimus dabitis dabunt','dedī dedistī dedit dedimus dedistis dedērunt/dedēre', 'dare'],
-['eō','行く','不規則動詞','eō īs it īmus ītis eunt','ībam ībās ībat ībāmus ībātis ībant','ībō ībis ībit ībimus ībitis ībunt','iī/īvī īstī/īvistī iit/īvit iimus/īvimus īstis/īvistis iērunt/īvērunt/iēre/īvēre', 'īre'],
-['ferō','運ぶ・耐える','不規則動詞','ferō fers fert ferimus fertis ferunt','ferēbam ferēbās ferēbat ferēbāmus ferēbātis ferēbant','feram ferēs feret ferēmus ferētis ferent','tulī tulistī tulit tulimus tulistis tulērunt/tulēre', 'ferre']];
+  {
+    la: "amō", ja: "愛する", type: "第1活用", pos: "verb", gendered: false,
+    forms: {
+      present: "amō amās amat amāmus amātis amant",
+      imperfect: "amābam amābās amābat amābāmus amābātis amābant",
+      future: "amābō amābis amābit amābimus amābitis amābunt",
+      perfect: "amāvī amāvistī amāvit amāvimus amāvistis amāvērunt/amāvēre",
+      infinitive: "amāre"
+    }
+  },
+  {
+    la: "moneō", ja: "警告する", type: "第2活用", pos: "verb", gendered: false,
+    forms: {
+      present: "moneō monēs monet monēmus monētis monent",
+      imperfect: "monēbam monēbās monēbat monēbāmus monēbātis monēbant",
+      future: "monēbō monēbis monēbit monēbimus monēbitis monēbunt",
+      perfect: "monuī monuistī monuit monuimus monuistis monuērunt/monuēre",
+      infinitive: "monēre"
+    }
+  },
+  {
+    la: "regō", ja: "支配する", type: "第3活用", pos: "verb", gendered: false,
+    forms: {
+      present: "regō regis regit regimus regitis regunt",
+      imperfect: "regēbam regēbās regēbat regēbāmus regēbātis regēbant",
+      future: "regam regēs reget regēmus regētis regent",
+      perfect: "rēxī rēxistī rēxit rēximus rēxistis rēxērunt/rēxēre",
+      infinitive: "regere"
+    }
+  },
+  {
+    la: "capiō", ja: "捕らえる", type: "第3活用変則型（3b）", pos: "verb", gendered: false,
+    forms: {
+      present: "capiō capis capit capimus capitis capiunt",
+      imperfect: "capiēbam capiēbās capiēbat capiēbāmus capiēbātis capiēbant",
+      future: "capiam capiēs capiet capiēmus capiētis capient",
+      perfect: "cēpī cēpistī cēpit cēpimus cēpistis cēpērunt/cēpēre",
+      infinitive: "capere"
+    }
+  },
+  {
+    la: "audiō", ja: "聞く", type: "第4活用", pos: "verb", gendered: false,
+    forms: {
+      present: "audiō audīs audit audīmus audītis audiunt",
+      imperfect: "audiēbam audiēbās audiēbat audiēbāmus audiēbātis audiēbant",
+      future: "audiam audiēs audiet audiēmus audiētis audient",
+      perfect: "audīvī audīvistī audīvit audīvimus audīvistis audīvērunt/audīvēre",
+      infinitive: "audīre"
+    }
+  },
+  {
+    la: "sum", ja: "ある・いる", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "sum es est sumus estis sunt",
+      imperfect: "eram erās erat erāmus erātis erant",
+      future: "erō eris erit erimus eritis erunt",
+      perfect: "fuī fuistī fuit fuimus fuistis fuērunt/fuēre",
+      infinitive: "esse"
+    }
+  },
+  {
+    la: "dō", ja: "与える", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "dō dās dat damus datis dant",
+      imperfect: "dabam dabās dabat dabāmus dabātis dabant",
+      future: "dabō dabis dabit dabimus dabitis dabunt",
+      perfect: "dedī dedistī dedit dedimus dedistis dedērunt/dedēre",
+      infinitive: "dare"
+    }
+  },
+  {
+    la: "eō", ja: "行く", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "eō īs it īmus ītis eunt",
+      imperfect: "ībam ībās ībat ībāmus ībātis ībant",
+      future: "ībō ībis ībit ībimus ībitis ībunt",
+      perfect: "iī/īvī īstī/īvistī iit/īvit iimus/īvimus īstis/īvistis iērunt/īvērunt/iēre/īvēre",
+      infinitive: "īre"
+    }
+  },
+  {
+    la: "ferō", ja: "運ぶ・耐える", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "ferō fers fert ferimus fertis ferunt",
+      imperfect: "ferēbam ferēbās ferēbat ferēbāmus ferēbātis ferēbant",
+      future: "feram ferēs feret ferēmus ferētis ferent",
+      perfect: "tulī tulistī tulit tulimus tulistis tulērunt/tulēre",
+      infinitive: "ferre"
+    }
+  }
+];
 const genders=['男性','女性','中性'];
 const adjectives=[
-['bonus','良い','第1・第2変化形容詞','bonus bone bonī bonō bonum bonō','bonī bonī bonōrum bonīs bonōs bonīs','bona bona bonae bonae bonam bonā','bonae bonae bonārum bonīs bonās bonīs','bonum bonum bonī bonō bonum bonō','bona bona bonōrum bonīs bona bonīs'],
-['līber','自由な','puer型（eを保持）','līber līber līberī līberō līberum līberō','līberī līberī līberōrum līberīs līberōs līberīs','lībera lībera līberae līberae līberam līberā','līberae līberae līberārum līberīs līberās līberīs','līberum līberum līberī līberō līberum līberō','lībera lībera līberōrum līberīs lībera līberīs'],
-['pulcher','美しい','ager型（eが脱落）','pulcher pulcher pulchrī pulchrō pulchrum pulchrō','pulchrī pulchrī pulchrōrum pulchrīs pulchrōs pulchrīs','pulchra pulchra pulchrae pulchrae pulchram pulchrā','pulchrae pulchrae pulchrārum pulchrīs pulchrās pulchrīs','pulchrum pulchrum pulchrī pulchrō pulchrum pulchrō','pulchra pulchra pulchrōrum pulchrīs pulchra pulchrīs']];
+  {
+    la: "bonus", ja: "良い", type: "第1・第2変化形容詞", pos: "adjective", gendered: true,
+    forms: {
+      masculineSingular: "bonus bone bonī bonō bonum bonō",
+      masculinePlural: "bonī bonī bonōrum bonīs bonōs bonīs",
+      feminineSingular: "bona bona bonae bonae bonam bonā",
+      femininePlural: "bonae bonae bonārum bonīs bonās bonīs",
+      neuterSingular: "bonum bonum bonī bonō bonum bonō",
+      neuterPlural: "bona bona bonōrum bonīs bona bonīs"
+    }
+  },
+  {
+    la: "līber", ja: "自由な", type: "puer型（eを保持）", pos: "adjective", gendered: true,
+    forms: {
+      masculineSingular: "līber līber līberī līberō līberum līberō",
+      masculinePlural: "līberī līberī līberōrum līberīs līberōs līberīs",
+      feminineSingular: "lībera lībera līberae līberae līberam līberā",
+      femininePlural: "līberae līberae līberārum līberīs līberās līberīs",
+      neuterSingular: "līberum līberum līberī līberō līberum līberō",
+      neuterPlural: "lībera lībera līberōrum līberīs lībera līberīs"
+    }
+  },
+  {
+    la: "pulcher", ja: "美しい", type: "ager型（eが脱落）", pos: "adjective", gendered: true,
+    forms: {
+      masculineSingular: "pulcher pulcher pulchrī pulchrō pulchrum pulchrō",
+      masculinePlural: "pulchrī pulchrī pulchrōrum pulchrīs pulchrōs pulchrīs",
+      feminineSingular: "pulchra pulchra pulchrae pulchrae pulchram pulchrā",
+      femininePlural: "pulchrae pulchrae pulchrārum pulchrīs pulchrās pulchrīs",
+      neuterSingular: "pulchrum pulchrum pulchrī pulchrō pulchrum pulchrō",
+      neuterPlural: "pulchra pulchra pulchrōrum pulchrīs pulchra pulchrīs"
+    }
+  }
+];
 const pronouns=[
-['egō̆','私・私たち','第1人称代名詞','egō̆ — meī mihī̆ mē mē','nōs — nostrī/nostrum nōbīs nōs nōbīs'],
-['tū','あなた・あなたたち','第2人称代名詞','tū tū tuī tibī̆ tē tē','vōs vōs vestrī/vestrum vōbīs vōs vōbīs'],
-['suī','自分自身','第3人称再帰代名詞','— — suī sibī̆ sē/sēsē sē/sēsē','— — suī sibī̆ sē/sēsē sē/sēsē'],
-['is','彼・彼女・それ','指示代名詞','is — eius eī eum eō','eī/iī — eōrum eīs/iīs eōs eīs/iīs','ea — eius eī eam eā','eae — eārum eīs/iīs eās eīs/iīs','id — eius eī id eō','ea — eōrum eīs/iīs ea eīs/iīs']];
-const data=[verbs,nouns,adjectives,pronouns].map(a=>a.map(([la,ja,type,...f])=>({la,ja,type,forms:(f.length===5?[f[0]+' '+f[4],...f.slice(1,4)]:f).map(s=>s.split(' ').map(x=>x==='—'?[]:x.split('/')))})));
+  {
+    la: "egō̆", ja: "私・私たち", type: "第1人称代名詞", pos: "pronoun", gendered: false,
+    forms: {
+      singular: "egō̆ — meī mihī̆ mē mē",
+      plural: "nōs — nostrī/nostrum nōbīs nōs nōbīs"
+    }
+  },
+  {
+    la: "tū", ja: "あなた・あなたたち", type: "第2人称代名詞", pos: "pronoun", gendered: false,
+    forms: {
+      singular: "tū tū tuī tibī̆ tē tē",
+      plural: "vōs vōs vestrī/vestrum vōbīs vōs vōbīs"
+    }
+  },
+  {
+    la: "suī", ja: "自分自身", type: "第3人称再帰代名詞", pos: "pronoun", gendered: false,
+    forms: {
+      singular: "— — suī sibī̆ sē/sēsē sē/sēsē",
+      plural: "— — suī sibī̆ sē/sēsē sē/sēsē"
+    }
+  },
+  {
+    la: "is", ja: "彼・彼女・それ", type: "指示代名詞", pos: "pronoun", gendered: true,
+    forms: {
+      masculineSingular: "is — eius eī eum eō",
+      masculinePlural: "eī/iī — eōrum eīs/iīs eōs eīs/iīs",
+      feminineSingular: "ea — eius eī eam eā",
+      femininePlural: "eae — eārum eīs/iīs eās eīs/iīs",
+      neuterSingular: "id — eius eī id eō",
+      neuterPlural: "ea — eōrum eīs/iīs ea eīs/iīs"
+    }
+  }
+];
+// Explicit schema: named source rows; normalized arrays for the quiz engine.
+const verbRowKeys=['present','imperfect','future','perfect','infinitive'];
+const numberRowKeys=['singular','plural'];
+const genderRowKeys=['masculineSingular','masculinePlural','feminineSingular','femininePlural','neuterSingular','neuterPlural'];
+const sourceGroups=[verbs,nouns,adjectives,pronouns];
+const partOfSpeech=['verb','noun','adjective','pronoun'];
+function rowKeys(entry){
+  return entry.pos==='verb'?verbRowKeys:entry.gendered?genderRowKeys:numberRowKeys;
+}
+function normalizeEntry(entry){
+  const rows=rowKeys(entry).map(k=>entry.forms[k]);
+  const quizRows=entry.pos==='verb'?[rows[0]+' '+rows[4],...rows.slice(1,4)]:rows;
+  return {...entry,forms:quizRows.map(s=>s.split(' ').map(x=>x==='—'?[]:x.split('/')))};
+}
+const data=sourceGroups.map(group=>group.map(normalizeEntry));
 const modes=['動詞の活用','名詞の格変化','形容詞の格変化','代名詞の格変化'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=(s,strict)=>{let a=s.trim().toLowerCase().normalize('NFD');const variable=a.match(/^(ego|mihi|tibi|sibi)[\u0304\u0306\u1dcb\u1dcc]*$/);if(variable)return (variable[1]+'\u0304\u0306').normalize('NFC');return (strict?a:a.replace(/\u0304/g,'')).normalize('NFC')};
@@ -113,7 +360,7 @@ const uniq=a=>[...new Set(a)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let mode=0,selected=data.map(a=>a.length?[a[0].la]:[]),dirs=['ja','ja','ja','ja'],scopes=['0','all','all','all'],gender='all',count=10,strict=true,sessionStrict=true,queue=[],answerHistory=[],idx=0,started=false,answered=false;
 function opts(a,v){return a.map(([k,l])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}
-const hasGender=(m,x)=>m===2||(m===3&&x.forms.length===6);
+const hasGender=(m,x)=>x.gendered;
 function records(x){return x.forms.flatMap((a,t)=>{
 let gendered=hasGender(mode,x),number=gendered?t%2:t;
 if((mode===0||dirs[mode]!=='multi')&&scopes[mode]!=='all'&&+scopes[mode]!==number)return [];
@@ -190,33 +437,73 @@ function compactMulti(q,h){
 const nums=['単数','複数'];
 return `<table class="compact-multi" aria-label="性・数・格の複数選択"><colgroup><col class="case-col">${genders.map(()=>'<col><col>').join('')}</colgroup><thead><tr><th rowspan="2" scope="col">格</th>${genders.map(g=>`<th colspan="2" scope="colgroup" class="group-start">${g}</th>`).join('')}</tr><tr>${genders.map(()=>nums.map((n,j)=>`<th scope="col" class="${j===0?'group-start':''}">${n}</th>`).join('')).join('')}</tr></thead><tbody>${cases.map(c=>`<tr><th scope="row">${c}</th>${genders.map(g=>nums.map((n,j)=>{const a=g+'・'+n+'・'+c,mi=q.multi.indexOf(a),cl=j===0?'group-start':'';if(mi<0)return `<td class="${cl} absent">—</td>`;const checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<td class="${cl}"><label class="${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" aria-label="${esc(a)}" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}>${answered&&right?'<span class="mark" aria-hidden="true">✓</span>':''}</label></td>`}).join('')).join('')}</tr>`).join('')}</tbody></table>`;
 }
-function render(){let b=$('body'),total=answerHistory.length,correct=answerHistory.filter(h=>h.ok).length;$('stats').innerHTML=started&&queue.length?`<div class="row">${[['解答済み',total+'/'+queue.length],['正解数',correct],['正答率',(total?Math.round(correct/total*100):0)+'%']].map(([l,v])=>`<div class="stat"><div class="small">${l}</div><div class="num">${v}</div></div>`).join('')}</div><div class="track"><i style="width:${100*total/queue.length}%"></i></div>`:'';
-if(!started){$('settings-fold').open=true;b.innerHTML=`<div class="panel"><b>${modes[mode]}</b><p class="small">${mode===0?'直説法の人称変化と現在不定法（規則動詞5語・不規則動詞4語）':mode===2?'男性・女性・中性の単数・複数6格（形容詞3語）':mode===3?'人称代名詞（egō̆・tū）、再帰代名詞（suī）、指示代名詞（is）の格変化':'単数・複数の6格（名詞15語）'}を練習します。${mode===3||mode===1?'存在しない格は出題しません。':''}</p><div>${wordOverview()}</div></div>`;return}
-if(!queue.length){$('settings-fold').open=true;b.innerHTML='<div class="panel">出題可能な問題がありません。</div>';return}
-if(idx>=queue.length){$('settings-fold').open=true;let wrong=answerHistory.filter(h=>!h.ok);b.innerHTML=`<div class="panel center"><div class="small">テスト終了</div><div class="word">${correct} / ${queue.length}</div><div>正答率 ${Math.round(correct/queue.length*100)}%</div><button type="button" id="again" class="primary full">新しいテスト</button>${wrong.length?`<button type="button" id="retry" class="full">間違えた問題を復習（${wrong.length}問）</button>`:''}</div><div class="panel"><b>解答履歴</b><table><tr><th>問題</th><th>解答</th><th>正解</th></tr>${answerHistory.map(h=>`<tr><td><span class="${h.ok?'good':'bad'}">${h.ok?'○':'×'}</span> ${esc(h.q.head)}<div class="small">${esc(h.q.x.la+'・'+h.q.prompt)}</div></td><td>${esc(h.val||'未回答')}</td><td>${esc(h.q.answer)}</td></tr>`).join('')}</table></div>`;$('again').onclick=()=>start();if(wrong.length)$('retry').onclick=()=>start(wrong.map(h=>h.q));return}
-let q=queue[idx],h=answered?answerHistory[total-1]:null;b.innerHTML=`<div class="panel"><div class="small">QUESTION ${idx+1} / ${queue.length}</div><div class="word" lang="la">${esc(q.head)}</div><div class="small center">${esc(q.sub)}</div><div class="center" style="margin:16px 0;font-weight:600">${esc(q.prompt)}</div>${q.multi?`${q.mode===0?verbMulti(q,h):hasGender(q.mode,q.x)?compactMulti(q,h):(hasGender(q.mode,q.x)?genders:['']).map((g,k)=>`<section>${g?`<h3 class="center">${g}</h3>`:''}<div class="multi-grid">${['単数','複数'].map((n,j)=>`<div><b>${n}</b>${cases.map((c,i)=>{let a=(hasGender(q.mode,q.x)?genders[k]+'・':'')+['単数','複数'][j]+'・'+c;let mi=q.multi.indexOf(a);if(mi<0)return `<label class="multi-item" style="opacity:.55">— ${c}（なし）</label>`;let checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<label class="multi-item ${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}> ${c}${answered&&right?' ✓':''}</label>`}).join('')}</div>`).join('')}</div></section>`).join('')}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`:q.choices?q.choices.map((a,i)=>`<button type="button" class="choice ${answered&&a===q.answer?'ok':answered&&a===h.val&&!h.ok?'ng':''}" data-i="${i}" ${answered?'disabled':''}>${i+1}. ${esc(a)}</button>`).join(''):`<input type="text" id="answer" aria-label="ラテン語の解答" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ラテン語を入力" value="${answered?esc(h.val):''}" ${answered?'disabled':''}>${answered?'':macronPad()}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`}${answered?`<div aria-live="polite" style="background:#8881;padding:12px;border-radius:8px;margin-top:12px"><b class="${h.ok?'good':'bad'}">${h.ok?'○ 正解':'× 不正解'}</b><div>正解：<b>${esc(q.answer)}</b></div>${q.accepted&&q.accepted.length>1?'<div class="small">別形：'+esc(q.accepted.join(' ／ '))+'（いずれも正しい語形）</div>':''}<details style="margin-top:8px"><summary>${q.mode===0?'動詞活用表':q.mode===2?'形容詞格変化表':q.mode===3?'代名詞格変化表':'名詞格変化表'}を確認</summary>${ref(q)}</details></div><button type="button" id="next" class="primary full">${idx+1===queue.length?'結果を見る':'次の問題'}</button>`:'<button type="button" id="skip" class="full">わからない（スキップ）</button>'}</div>`;
-if(answered){$('next').onclick=()=>{idx++;answered=false;render();const answer=$('answer');if(answer&&!answer.disabled)answer.focus({preventScroll:true});else if(idx>=queue.length)$('again')?.focus({preventScroll:true})};}else{b.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>grade(q.choices[+el.dataset.i]));const answer=$('answer'),button=$('grade');if(q.multi&&button){button.onclick=()=>{let chosen=[...b.querySelectorAll('[data-multi]:checked')].map(el=>+el.dataset.multi).sort((a,b)=>a-b).map(i=>q.multi[i]);grade(chosen.join(' ／ '));};b.querySelectorAll('[data-multi]').forEach(el=>el.onchange=()=>{$('error').textContent='';});}if(answer&&button){const imeBusy=bindMacronPad(b,answer);const submitAnswer=()=>{if(!imeBusy())grade(answer.value)};button.onclick=submitAnswer;answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!imeBusy()){e.preventDefault();submitAnswer()}});answer.addEventListener('input',()=>{$('error').textContent=''})}$('skip').onclick=()=>grade('',true)}}
+function renderProgress(total,correct){
+  $('stats').innerHTML=started&&queue.length?`<div class="row">${[['解答済み',total+'/'+queue.length],['正解数',correct],['正答率',(total?Math.round(correct/total*100):0)+'%']].map(([l,v])=>`<div class="stat"><div class="small">${l}</div><div class="num">${v}</div></div>`).join('')}</div><div class="track"><i style="width:${100*total/queue.length}%"></i></div>`:'';
+}
+function renderOverview(b){
+  $('settings-fold').open=true;
+  b.innerHTML=`<div class="panel"><b>${modes[mode]}</b><p class="small">${mode===0?'直説法の人称変化と現在不定法（規則動詞5語・不規則動詞4語）':mode===2?'男性・女性・中性の単数・複数6格（形容詞3語）':mode===3?'人称代名詞（egō̆・tū）、再帰代名詞（suī）、指示代名詞（is）の格変化':'単数・複数の6格（名詞15語）'}を練習します。${mode===3||mode===1?'存在しない格は出題しません。':''}</p><div>${wordOverview()}</div></div>`;
+}
+function renderAnswerHistory(){
+  return `<div class="panel"><b>解答履歴</b><table><tr><th>問題</th><th>解答</th><th>正解</th></tr>${answerHistory.map(h=>`<tr><td><span class="${h.ok?'good':'bad'}">${h.ok?'○':'×'}</span> ${esc(h.q.head)}<div class="small">${esc(h.q.x.la+'・'+h.q.prompt)}</div></td><td>${esc(h.val||'未回答')}</td><td>${esc(h.q.answer)}</td></tr>`).join('')}</table></div>`;
+}
+function renderResults(b,correct){
+  $('settings-fold').open=true;
+  let wrong=answerHistory.filter(h=>!h.ok);b.innerHTML=`<div class="panel center"><div class="small">テスト終了</div><div class="word">${correct} / ${queue.length}</div><div>正答率 ${Math.round(correct/queue.length*100)}%</div><button type="button" id="again" class="primary full">新しいテスト</button>${wrong.length?`<button type="button" id="retry" class="full">間違えた問題を復習（${wrong.length}問）</button>`:''}</div>${renderAnswerHistory()}`;$('again').onclick=()=>start();if(wrong.length)$('retry').onclick=()=>start(wrong.map(h=>h.q));
+}
+function renderAnswer(q,h){
+  return q.multi?`${q.mode===0?verbMulti(q,h):hasGender(q.mode,q.x)?compactMulti(q,h):(hasGender(q.mode,q.x)?genders:['']).map((g,k)=>`<section>${g?`<h3 class="center">${g}</h3>`:''}<div class="multi-grid">${['単数','複数'].map((n,j)=>`<div><b>${n}</b>${cases.map((c,i)=>{let a=(hasGender(q.mode,q.x)?genders[k]+'・':'')+['単数','複数'][j]+'・'+c;let mi=q.multi.indexOf(a);if(mi<0)return `<label class="multi-item" style="opacity:.55">— ${c}（なし）</label>`;let checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<label class="multi-item ${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}> ${c}${answered&&right?' ✓':''}</label>`}).join('')}</div>`).join('')}</div></section>`).join('')}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`:q.choices?q.choices.map((a,i)=>`<button type="button" class="choice ${answered&&a===q.answer?'ok':answered&&a===h.val&&!h.ok?'ng':''}" data-i="${i}" ${answered?'disabled':''}>${i+1}. ${esc(a)}</button>`).join(''):`<input type="text" id="answer" aria-label="ラテン語の解答" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ラテン語を入力" value="${answered?esc(h.val):''}" ${answered?'disabled':''}>${answered?'':macronPad()}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`;
+}
+function renderFeedback(q,h){
+  return answered?`<div aria-live="polite" style="background:#8881;padding:12px;border-radius:8px;margin-top:12px"><b class="${h.ok?'good':'bad'}">${h.ok?'○ 正解':'× 不正解'}</b><div>正解：<b>${esc(q.answer)}</b></div>${q.accepted&&q.accepted.length>1?'<div class="small">別形：'+esc(q.accepted.join(' ／ '))+'（いずれも正しい語形）</div>':''}<details style="margin-top:8px"><summary>${q.mode===0?'動詞活用表':q.mode===2?'形容詞格変化表':q.mode===3?'代名詞格変化表':'名詞格変化表'}を確認</summary>${ref(q)}</details></div><button type="button" id="next" class="primary full">${idx+1===queue.length?'結果を見る':'次の問題'}</button>`:'<button type="button" id="skip" class="full">わからない（スキップ）</button>';
+}
+function renderQuestion(b,q,h){
+  b.innerHTML=`<div class="panel"><div class="small">QUESTION ${idx+1} / ${queue.length}</div><div class="word" lang="la">${esc(q.head)}</div><div class="small center">${esc(q.sub)}</div><div class="center" style="margin:16px 0;font-weight:600">${esc(q.prompt)}</div>${renderAnswer(q,h)}${renderFeedback(q,h)}</div>`;
+  bindQuestionEvents(b,q);
+}
+function bindQuestionEvents(b,q){
+  if(answered){$('next').onclick=()=>{idx++;answered=false;render();const answer=$('answer');if(answer&&!answer.disabled)answer.focus({preventScroll:true});else if(idx>=queue.length)$('again')?.focus({preventScroll:true})};}else{b.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>grade(q.choices[+el.dataset.i]));const answer=$('answer'),button=$('grade');if(q.multi&&button){button.onclick=()=>{let chosen=[...b.querySelectorAll('[data-multi]:checked')].map(el=>+el.dataset.multi).sort((a,b)=>a-b).map(i=>q.multi[i]);grade(chosen.join(' ／ '));};b.querySelectorAll('[data-multi]').forEach(el=>el.onchange=()=>{$('error').textContent='';});}if(answer&&button){const imeBusy=bindMacronPad(b,answer);const submitAnswer=()=>{if(!imeBusy())grade(answer.value)};button.onclick=submitAnswer;answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!imeBusy()){e.preventDefault();submitAnswer()}});answer.addEventListener('input',()=>{$('error').textContent=''})}$('skip').onclick=()=>grade('',true)}
+}
+function renderContent(){
+  const b=$('body');
+  const total=answerHistory.length;
+  const correct=answerHistory.filter(h=>h.ok).length;
+  renderProgress(total,correct);
+  if(!started){renderOverview(b);return;}
+  if(!queue.length){$('settings-fold').open=true;b.innerHTML='<div class="panel">出題可能な問題がありません。</div>';return;}
+  if(idx>=queue.length){renderResults(b,correct);return;}
+  renderQuestion(b,queue[idx],answered?answerHistory[total-1]:null);
+}
 function fixQuantity(root){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
   while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement.closest('.quantity-variable,script,style,select,textarea')&&/[oi]\u0304\u0306|[ōī]\u0306/.test(n.data))nodes.push(n);}
   for(const n of nodes){const frag=document.createDocumentFragment();let last=0;for(const m of n.data.matchAll(/([oi])\u0304\u0306|([ōī])\u0306/g)){frag.append(n.data.slice(last,m.index));const base=m[0].normalize('NFD')[0];const span=document.createElement('span');span.className='quantity-variable';span.innerHTML='<span aria-hidden="true">'+(base==='i'?'ı':base)+'</span><span class="quantity-source">'+m[0]+'</span><svg aria-hidden="true" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 2 Q12 12 19 2 M4 13 H20"/></svg>';frag.append(span);last=m.index+m[0].length;}frag.append(n.data.slice(last));n.replaceWith(frag);}
 }
-const originalSettings=settings,originalRender=render;
+const originalSettings=settings;
 settings=function(){originalSettings();fixQuantity($('settings'))};
-render=function(){originalRender();fixQuantity($('body'))};
+function render(){
+  renderContent();
+  fixQuantity($('body'));
+}
 
 // Structural validation for future vocabulary additions. Does not verify Latin grammar.
 function validateStudyData(){
   const errors=[];
   const fail=(where,message)=>errors.push(`${where}: ${message}`);
-  const sources=[verbs,nouns,adjectives,pronouns];
+  const sources=sourceGroups;
   const formPattern=/^[a-z]+(?:[\u0304\u0306][a-z]*)*$/i;
   for(const [m,entries] of sources.entries()){
     const seen=new Set();
     for(const [index,entry] of entries.entries()){
       const where=`${modes[m]} #${index+1}`;
-      if(!Array.isArray(entry)){fail(where,'配列ではありません');continue;}
-      const [la,ja,type,...rows]=entry;
+      if(!entry||typeof entry!=='object'||Array.isArray(entry)){fail(where,'オブジェクトではありません');continue;}
+      const {la,ja,type,pos,gendered,forms}=entry;
+      if(pos!==partOfSpeech[m])fail(where,'品詞が不正');
+      if(typeof gendered!=='boolean'||gendered!==(m===2||m===3&&la==='is'))fail(where,'性の設定が不正');
+      if(!forms||typeof forms!=='object'||Array.isArray(forms)){fail(where,'語形オブジェクトが不正');continue;}
+      const keys=rowKeys(entry);
+      if(Object.keys(forms).length!==keys.length||keys.some(k=>!Object.hasOwn(forms,k)))fail(where,'語形キーが不正');
+      const rows=keys.map(k=>forms[k]);
       const label=where+' '+la;
       if([la,ja,type].some(v=>typeof v!=='string'||!v.trim()))fail(label,'見出し語・意味・分類が不足');
       if(typeof la==='string'){
@@ -250,8 +537,8 @@ function validateStudyData(){
     }
   }
   const grouped=nounGroups.flatMap(g=>g[1]);
-  for(const n of nouns)if(grouped.filter(w=>w===n[0]).length!==1)fail(n[0],'名詞グループへの登録数が1ではありません');
-  for(const w of grouped)if(!nouns.some(n=>n[0]===w))fail(w,'名詞グループに未登録の見出し語');
+  for(const n of nouns)if(grouped.filter(w=>w===n.la).length!==1)fail(n.la,'名詞グループへの登録数が1ではありません');
+  for(const w of grouped)if(!nouns.some(n=>n.la===w))fail(w,'名詞グループに未登録の見出し語');
   return errors;
 }
 function validateQuestionPool(){

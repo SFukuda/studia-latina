@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studia Latīna Levia — Ēditiō 1.03</title>
+<style>
+:root{color-scheme:light dark;--green:#315c52;--line:#8885}*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:680px;margin:auto;padding:20px 14px;line-height:1.65}h1{font:30px Georgia,serif;margin:4px 0}button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid #8887;border-radius:8px;padding:10px;min-width:0}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}button.primary,button.active{background:var(--green);color:white;border-color:var(--green)}select,input[type=text]{width:100%}option{background:Canvas;color:CanvasText}.small{font-size:12px;opacity:.8}.panel{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.tabs{display:flex;gap:6px;margin:16px 0}.tabs button{flex:1;font-size:13px;padding:10px 3px}.full{width:100%;margin-top:9px}.word{font:38px Georgia,serif;text-align:center;margin:22px 0 5px;overflow-wrap:anywhere}.center{text-align:center}.choice{width:100%;text-align:left;margin-top:8px}.good{color:#22865d}.bad{color:#c94d45}button.ok{background:#29966c20;border-color:#29966c;opacity:1}button.ng{background:#d35d5520;border-color:#d35d55;opacity:1}.stat{text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px}.num{font-size:23px;font-weight:600}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:left;overflow-wrap:anywhere}label{display:block;margin:10px 0;font-size:13px}.field{margin-top:12px}summary{cursor:pointer}.track{height:5px;background:#8883;border-radius:5px;overflow:hidden;margin-top:10px}.track i{display:block;background:#438a74;height:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #438a74;outline-offset:2px}[hidden]{display:none!important}.multi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.multi-grid b{display:block;text-align:center}.multi-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:7px 0;cursor:pointer;font-size:14px}.multi-item input{width:19px;height:19px;accent-color:var(--green)}.multi-ok{background:#29966c20;border-color:#29966c}.multi-ng{background:#d35d5520;border-color:#d35d55}
+@media(max-width:520px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Stable stacked quantity mark, independent of combining-mark font support. */
+.quantity-variable{display:inline-block;position:relative;line-height:1;white-space:nowrap;vertical-align:baseline}.quantity-variable svg{position:absolute;left:50%;transform:translateX(-50%);bottom:.78em;width:.62em;height:.38em;overflow:visible;pointer-events:none}.quantity-variable .quantity-source{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.macron-pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 8px}.macron-pad button{font:22px Georgia,serif;min-height:44px;padding:6px 0;touch-action:manipulation}.macron-hint{margin-top:8px}
+#settings-fold{margin:12px 0}#settings-fold>summary{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600}#settings-fold[open]>summary{margin-bottom:8px}#settings-fold:not([open])>summary{margin-bottom:12px}
+.word-buttons{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.noun-group{padding:8px 0;border-bottom:1px solid var(--line)}.noun-group:last-child{border-bottom:0}.noun-group-title{font-weight:600}
+#study-motto{margin:12px 0 0;padding-left:12px;border-left:2px solid #538572}#study-motto-latin{font:italic 19px/1.5 Georgia,serif;margin:0}#study-motto-meta{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:2px;margin-top:2px}#study-motto-ja{margin:0;font-size:12px;opacity:.8}#study-motto-source{margin:0;font-size:11px;opacity:.75;line-height:1.5;overflow-wrap:anywhere}
+
+.compact-multi{table-layout:fixed;width:100%;font-size:12px;line-height:1.2;margin:8px 0}.compact-multi th,.compact-multi td{text-align:center;padding:2px 1px;overflow-wrap:normal}.compact-multi th{font-weight:600}.compact-multi .case-col{width:44px}.compact-multi .group-start{border-left:1px solid var(--line)}.compact-multi label{display:flex;align-items:center;justify-content:center;margin:0;min-height:40px;border:1px solid transparent;border-radius:5px;cursor:pointer}.compact-multi input{width:19px;height:19px;margin:0;accent-color:var(--green);padding:0}.compact-multi label:has(input:checked){background:#438a7420;border-color:#438a74}.compact-multi label.multi-ok{background:#29966c20;border-color:#29966c}.compact-multi label.multi-ng{background:#d35d5520;border-color:#d35d55}.compact-multi label:has(input:disabled){cursor:default}.compact-multi .mark{font-size:10px;margin-left:1px}.compact-multi .absent{opacity:.45}.compact-multi .multi-ok input,.compact-multi .multi-ng input{opacity:1}@media(max-width:380px){.compact-multi .case-col{width:36px}.compact-multi{font-size:11px}.compact-multi label{min-height:38px}.compact-multi .mark{display:none}}
+.verb-multi th:first-child{width:29%;white-space:normal}.verb-multi th{overflow-wrap:normal}.verb-multi td{border-left:1px solid var(--line)}
+#stemLabel, #stemLabel *, #strictlabel, #strictlabel *, #textbookOrderLabel, #textbookOrderLabel *,
+#stemLabel:has(input:checked), #strictlabel:has(input:checked), #textbookOrderLabel:has(input:checked),
+label:has(input[type=checkbox]:checked), label:has(input[type=checkbox]:checked) *, input[type=checkbox]:checked + span,
+#showStem:checked + span, #strict:checked + span, #randomOrder:checked + span, #textbookOrder:checked + span {text-decoration:none!important;text-decoration-line:none!important}
+#textbookOrderLabel{border:0;padding:0;margin:12px 0 0;min-width:0}#textbookOrderLabel label{margin:6px 0;display:flex;align-items:center;gap:6px;cursor:pointer}#textbookOrderLabel input{accent-color:var(--green);margin:0;width:18px;height:18px;padding:0}
+.fill-table{min-width:300px;width:100%}.fill-table input{width:100%;min-width:76px;box-sizing:border-box;font-family:Georgia,serif;padding:6px;font-size:16px}.fill-table td{min-width:76px}.fill-table th{white-space:normal}.fill-table td,.fill-table th{padding:4px}</style></head><body>
+<header><div class="small" style="letter-spacing:2px">Lingua Latīna · Ēditiō 1.03</div><h1>Studia Latīna Levia</h1><div class="small">ラテン語 語形変化トレーニング</div><div id="study-motto" hidden><p id="study-motto-latin" lang="la"></p><div id="study-motto-meta"><p id="study-motto-ja"></p><p id="study-motto-source"></p></div></div></header>
+<nav id="tabs" class="tabs" aria-label="学習モード"></nav><details id="settings-fold" open><summary>出題設定</summary><section id="settings"></section></details><div id="stats" aria-live="polite"></div><main id="body"></main>
+<section aria-labelledby="about-title" style="margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.7">
+<h2 id="about-title" style="font-size:14px;margin:0 0 8px">本ツールについて</h2>
+<p>Studia Latīna Levia は、古典ラテン語の基礎文法の習得を支援するために、個人で開発した無料の学習ツールです。</p>
+<p>動詞の活用、名詞・形容詞・代名詞の格変化について、記述式や選択式の問題を通じて反復練習することができます。出題範囲を自由に設定できるほか、長音記号の厳密な採点や入力補助にも対応しています。</p>
+<p>ラテン語を学ぶ皆様の理解と知識の定着に、少しでも役立つことを願っています。</p>
+</section>
+<footer aria-labelledby="disclaimer-title" style="margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.7">
+<h2 id="disclaimer-title" style="font-size:14px;margin:0 0 8px">免責事項</h2>
+<p>本ツールの制作にあたっては、学習内容の正確性および動作の品質に細心の注意を払っていますが、ご利用に際しては、以下の免責事項をご確認ください。</p>
+<p><strong>動作の非保証</strong>: 本ツールの正常な動作、継続的な利用可能性および不具合がないことを保証しません。</p>
+<p><strong>学習内容の正確性の非保証</strong>: 本ツールに掲載するラテン語の文法、語形、訳語、解説および採点結果等の正確性・完全性を保証しません。</p>
+<p><strong>損害の免責</strong>: 本ツールの利用または利用不能に起因して生じた損害について、提供者に故意または重大な過失がある場合を除き、法令上認められる範囲で責任を負いません。</p>
+  <section aria-labelledby="bibliography-title"
+    style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">
+    <h2 id="bibliography-title"
+      style="font-size:14px;margin:0 0 8px">
+      参考文献
+    </h2>
+    <p>中山恒夫『標準ラテン文法』白水社、1987年。</p>
+    <p style="font-size:11px;opacity:.8">
+      本ツールは個人で開発した学習支援ツールであり、著者・出版社による公式教材ではありません。
+    </p>
+  </section>
+  <section aria-labelledby="contact-title"
+    style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">
+    <h2 id="contact-title" style="font-size:14px;margin:0 0 8px">お問い合わせ</h2>
+    <p>本ツールの文法・語形等の誤り、不具合、改善に関するご意見・ご提案をお寄せください。</p>
+    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScmb5F_WvnbNv-eE1Tg3ZzVahyXQ3MaQKX-f7Vo1YOj4G81pw/viewform" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">お問い合わせフォーム（Googleフォーム）</a></p>
+    <p style="font-size:11px;opacity:.8">※すべてのお問い合わせへの回答をお約束するものではありません。</p>
+  </section>
+  <p style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:12px">制作者：<span lang="la">S. Fukudius</span></p>
+</footer>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// Choose one motto on each page load, independently of quiz settings.
+const studyMottos=[
+ ['Repetītiō est māter studiōrum.','反復は学習の母である。','ラテン語の格言（出典不詳）'],
+ ['Gutta cavat lapidem.','水滴は石をも穿つ。','Ovidius, Ex Pontō 4.10.5'],
+ ['Errandō discimus.','間違うことで私たちは学ぶ。','ラテン語の格言（出典不詳）'],
+ ['Sapere audē.','知る勇気を持て。','Horātius, Epistulae 1.2.40'],
+ ['Labor omnia vincit.','努力はすべてに打ち勝つ。','Vergilius, Geōrgica 1.145–146 に由来']
+];
+const studyMotto=studyMottos[Math.floor(Math.random()*studyMottos.length)];
+$('study-motto-latin').textContent=studyMotto[0];
+$('study-motto-ja').textContent=studyMotto[1];
+$('study-motto-source').textContent=studyMotto[2];
+$('study-motto').hidden=false;
+
+const cases=['主格','呼格','属格','与格','対格','奪格'];
+const persons=['1人称単数','2人称単数','3人称単数','1人称複数','2人称複数','3人称複数','不定法'];
+const times=['現在','未完了過去','未来','完了'];
+const nouns=[
+  {
+    la: "fābula", ja: "物語", type: "第1変化・女性", pos: "noun", gendered: false,
+    forms: {
+      singular: "fābula fābula fābulae fābulae fābulam fābulā",
+      plural: "fābulae fābulae fābulārum fābulīs fābulās fābulīs"
+    }
+  },
+  {
+    la: "dominus", ja: "主人", type: "第2変化・男性", pos: "noun", gendered: false,
+    forms: {
+      singular: "dominus domine dominī dominō dominum dominō",
+      plural: "dominī dominī dominōrum dominīs dominōs dominīs"
+    }
+  },
+  {
+    la: "oppidum", ja: "町", type: "第2変化・中性", pos: "noun", gendered: false,
+    forms: {
+      singular: "oppidum oppidum oppidī oppidō oppidum oppidō",
+      plural: "oppida oppida oppidōrum oppidīs oppida oppidīs"
+    }
+  },
+  {
+    la: "puer", ja: "少年", type: "第2変化・男性", pos: "noun", gendered: false,
+    forms: {
+      singular: "puer puer puerī puerō puerum puerō",
+      plural: "puerī puerī puerōrum puerīs puerōs puerīs"
+    }
+  },
+  {
+    la: "ager", ja: "畑", type: "第2変化・男性", pos: "noun", gendered: false,
+    forms: {
+      singular: "ager ager agrī agrō agrum agrō",
+      plural: "agrī agrī agrōrum agrīs agrōs agrīs"
+    }
+  },
+  {
+    la: "deus", ja: "神", type: "第2変化・男性（特殊変化）", pos: "noun", gendered: false,
+    forms: {
+      singular: "deus dīve/deus deī deō deum deō",
+      plural: "deī/diī/dī deī/diī/dī deōrum/deum deīs/diīs/dīs deōs deīs/diīs/dīs"
+    }
+  },
+  {
+    la: "lēx", ja: "法律", type: "第3変化・女性", pos: "noun", gendered: false,
+    forms: {
+      singular: "lēx lēx lēgis lēgī lēgem lēge",
+      plural: "lēgēs lēgēs lēgum lēgibus lēgēs lēgibus"
+    }
+  },
+  {
+    la: "labor", ja: "労働・苦労", type: "第3変化・男性（子音幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "labor labor labōris labōrī labōrem labōre",
+      plural: "labōrēs labōrēs labōrum labōribus labōrēs labōribus"
+    }
+  },
+  {
+    la: "flūmen", ja: "川", type: "第3変化・中性（子音幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "flūmen flūmen flūminis flūminī flūmen flūmine",
+      plural: "flūmina flūmina flūminum flūminibus flūmina flūminibus"
+    }
+  },
+  {
+    la: "turris", ja: "塔", type: "第3変化・女性（純粋i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "turris turris turris turrī turrim turrī",
+      plural: "turrēs turrēs turrium turribus turrīs/turrēs turribus"
+    }
+  },
+  {
+    la: "Tiberis", ja: "ティベリス川", type: "第3変化・男性（純粋i幹・固有名詞）", pos: "noun", gendered: false,
+    forms: {
+      singular: "Tiberis Tiberis Tiberis Tiberī Tiberim Tiberī",
+      plural: "— — — — — —"
+    }
+  },
+  {
+    la: "mare", ja: "海", type: "第3変化・中性（純粋i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "mare mare maris marī mare marī",
+      plural: "maria maria marium maribus maria maribus"
+    }
+  },
+  {
+    la: "cīvis", ja: "市民", type: "第3変化・男性／女性（混合i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "cīvis cīvis cīvis cīvī cīvem cīve/cīvī",
+      plural: "cīvēs cīvēs cīvium cīvibus cīvēs/cīvīs cīvibus"
+    }
+  },
+  {
+    la: "urbs", ja: "都市", type: "第3変化・女性（混合i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "urbs urbs urbis urbī urbem urbe",
+      plural: "urbēs urbēs urbium urbibus urbēs/urbīs urbibus"
+    }
+  },
+  {
+    la: "os", ja: "骨", type: "第3変化・中性（混合i幹）", pos: "noun", gendered: false,
+    forms: {
+      singular: "os os ossis ossī os osse",
+      plural: "ossa ossa ossium ossibus ossa ossibus"
+    }
+  }
+];
+const verbs=[
+  {
+    la: "amō", ja: "愛する", type: "第1活用", pos: "verb", gendered: false,
+    forms: {
+      present: "amō amās amat amāmus amātis amant",
+      imperfect: "amābam amābās amābat amābāmus amābātis amābant",
+      future: "amābō amābis amābit amābimus amābitis amābunt",
+      perfect: "amāvī amāvistī amāvit amāvimus amāvistis amāvērunt/amāvēre",
+      infinitive: "amāre"
+    }
+  },
+  {
+    la: "moneō", ja: "警告する", type: "第2活用", pos: "verb", gendered: false,
+    forms: {
+      present: "moneō monēs monet monēmus monētis monent",
+      imperfect: "monēbam monēbās monēbat monēbāmus monēbātis monēbant",
+      future: "monēbō monēbis monēbit monēbimus monēbitis monēbunt",
+      perfect: "monuī monuistī monuit monuimus monuistis monuērunt/monuēre",
+      infinitive: "monēre"
+    }
+  },
+  {
+    la: "regō", ja: "支配する", type: "第3活用", pos: "verb", gendered: false,
+    forms: {
+      present: "regō regis regit regimus regitis regunt",
+      imperfect: "regēbam regēbās regēbat regēbāmus regēbātis regēbant",
+      future: "regam regēs reget regēmus regētis regent",
+      perfect: "rēxī rēxistī rēxit rēximus rēxistis rēxērunt/rēxēre",
+      infinitive: "regere"
+    }
+  },
+  {
+    la: "capiō", ja: "捕らえる", type: "第3活用変則型（3b）", pos: "verb", gendered: false,
+    forms: {
+      present: "capiō capis capit capimus capitis capiunt",
+      imperfect: "capiēbam capiēbās capiēbat capiēbāmus capiēbātis capiēbant",
+      future: "capiam capiēs capiet capiēmus capiētis capient",
+      perfect: "cēpī cēpistī cēpit cēpimus cēpistis cēpērunt/cēpēre",
+      infinitive: "capere"
+    }
+  },
+  {
+    la: "audiō", ja: "聞く", type: "第4活用", pos: "verb", gendered: false,
+    forms: {
+      present: "audiō audīs audit audīmus audītis audiunt",
+      imperfect: "audiēbam audiēbās audiēbat audiēbāmus audiēbātis audiēbant",
+      future: "audiam audiēs audiet audiēmus audiētis audient",
+      perfect: "audīvī audīvistī audīvit audīvimus audīvistis audīvērunt/audīvēre",
+      infinitive: "audīre"
+    }
+  },
+  {
+    la: "sum", ja: "ある・いる", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "sum es est sumus estis sunt",
+      imperfect: "eram erās erat erāmus erātis erant",
+      future: "erō eris erit erimus eritis erunt",
+      perfect: "fuī fuistī fuit fuimus fuistis fuērunt/fuēre",
+      infinitive: "esse"
+    }
+  },
+  {
+    la: "dō", ja: "与える", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "dō dās dat damus datis dant",
+      imperfect: "dabam dabās dabat dabāmus dabātis dabant",
+      future: "dabō dabis dabit dabimus dabitis dabunt",
+      perfect: "dedī dedistī dedit dedimus dedistis dedērunt/dedēre",
+      infinitive: "dare"
+    }
+  },
+  {
+    la: "eō", ja: "行く", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "eō īs it īmus ītis eunt",
+      imperfect: "ībam ībās ībat ībāmus ībātis ībant",
+      future: "ībō ībis ībit ībimus ībitis ībunt",
+      perfect: "iī/īvī īstī/īvistī iit/īvit iimus/īvimus īstis/īvistis iērunt/īvērunt/iēre/īvēre",
+      infinitive: "īre"
+    }
+  },
+  {
+    la: "ferō", ja: "運ぶ・耐える", type: "不規則動詞", pos: "verb", gendered: false,
+    forms: {
+      present: "ferō fers fert ferimus fertis ferunt",
+      imperfect: "ferēbam ferēbās ferēbat ferēbāmus ferēbātis ferēbant",
+      future: "feram ferēs feret ferēmus ferētis ferent",
+      perfect: "tulī tulistī tulit tulimus tulistis tulērunt/tulēre",
+      infinitive: "ferre"
+    }
+  }
+];
+const genders=['男性','女性','中性'];
+const adjectives=[
+  {
+    la: "bonus", ja: "良い", type: "第1・第2変化形容詞", pos: "adjective", gendered: true,
+    forms: {
+      masculineSingular: "bonus bone bonī bonō bonum bonō",
+      masculinePlural: "bonī bonī bonōrum bonīs bonōs bonīs",
+      feminineSingular: "bona bona bonae bonae bonam bonā",
+      femininePlural: "bonae bonae bonārum bonīs bonās bonīs",
+      neuterSingular: "bonum bonum bonī bonō bonum bonō",
+      neuterPlural: "bona bona bonōrum bonīs bona bonīs"
+    }
+  },
+  {
+    la: "līber", ja: "自由な", type: "puer型（eを保持）", pos: "adjective", gendered: true,
+    forms: {
+      masculineSingular: "līber līber līberī līberō līberum līberō",
+      masculinePlural: "līberī līberī līberōrum līberīs līberōs līberīs",
+      feminineSingular: "lībera lībera līberae līberae līberam līberā",
+      femininePlural: "līberae līberae līberārum līberīs līberās līberīs",
+      neuterSingular: "līberum līberum līberī līberō līberum līberō",
+      neuterPlural: "lībera lībera līberōrum līberīs lībera līberīs"
+    }
+  },
+  {
+    la: "pulcher", ja: "美しい", type: "ager型（eが脱落）", pos: "adjective", gendered: true,
+    forms: {
+      masculineSingular: "pulcher pulcher pulchrī pulchrō pulchrum pulchrō",
+      masculinePlural: "pulchrī pulchrī pulchrōrum pulchrīs pulchrōs pulchrīs",
+      feminineSingular: "pulchra pulchra pulchrae pulchrae pulchram pulchrā",
+      femininePlural: "pulchrae pulchrae pulchrārum pulchrīs pulchrās pulchrīs",
+      neuterSingular: "pulchrum pulchrum pulchrī pulchrō pulchrum pulchrō",
+      neuterPlural: "pulchra pulchra pulchrōrum pulchrīs pulchra pulchrīs"
+    }
+  }
+];
+const pronouns=[
+  {
+    la: "egō̆", ja: "私・私たち", type: "第1人称代名詞", pos: "pronoun", gendered: false,
+    forms: {
+      singular: "egō̆ — meī mihī̆ mē mē",
+      plural: "nōs — nostrī/nostrum nōbīs nōs nōbīs"
+    }
+  },
+  {
+    la: "tū", ja: "あなた・あなたたち", type: "第2人称代名詞", pos: "pronoun", gendered: false,
+    forms: {
+      singular: "tū tū tuī tibī̆ tē tē",
+      plural: "vōs vōs vestrī/vestrum vōbīs vōs vōbīs"
+    }
+  },
+  {
+    la: "suī", ja: "自分自身", type: "第3人称再帰代名詞", pos: "pronoun", gendered: false,
+    forms: {
+      singular: "— — suī sibī̆ sē/sēsē sē/sēsē",
+      plural: "— — suī sibī̆ sē/sēsē sē/sēsē"
+    }
+  },
+  {
+    la: "is", ja: "彼・彼女・それ", type: "指示代名詞", pos: "pronoun", gendered: true,
+    forms: {
+      masculineSingular: "is — eius eī eum eō",
+      masculinePlural: "eī/iī — eōrum eīs/iīs eōs eīs/iīs",
+      feminineSingular: "ea — eius eī eam eā",
+      femininePlural: "eae — eārum eīs/iīs eās eīs/iīs",
+      neuterSingular: "id — eius eī id eō",
+      neuterPlural: "ea — eōrum eīs/iīs ea eīs/iīs"
+    }
+  }
+];
+// Explicit schema: named source rows; normalized arrays for the quiz engine.
+const verbRowKeys=['present','imperfect','future','perfect','infinitive'];
+const numberRowKeys=['singular','plural'];
+const genderRowKeys=['masculineSingular','masculinePlural','feminineSingular','femininePlural','neuterSingular','neuterPlural'];
+const sourceGroups=[verbs,nouns,adjectives,pronouns];
+const partOfSpeech=['verb','noun','adjective','pronoun'];
+function rowKeys(entry){
+  return entry.pos==='verb'?verbRowKeys:entry.gendered?genderRowKeys:numberRowKeys;
+}
+function normalizeEntry(entry){
+  const rows=rowKeys(entry).map(k=>entry.forms[k]);
+  const quizRows=entry.pos==='verb'?[rows[0]+' '+rows[4],...rows.slice(1,4)]:rows;
+  return {...entry,forms:quizRows.map(s=>s.split(' ').map(x=>x==='—'?[]:x.split('/')))};
+}
+const data=sourceGroups.map(group=>group.map(normalizeEntry));
+const modes=['動詞の活用','名詞の格変化','形容詞の格変化','代名詞の格変化'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=(s,strict)=>{let a=s.trim().toLowerCase().normalize('NFD');const variable=a.match(/^(ego|mihi|tibi|sibi)[\u0304\u0306\u1dcb\u1dcc]*$/);if(variable)return (variable[1]+'\u0304\u0306').normalize('NFC');return (strict?a:a.replace(/\u0304/g,'')).normalize('NFC')};
+const uniq=a=>[...new Set(a)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode=0,selected=data.map(a=>a.length?[a[0].la]:[]),dirs=['ja','ja','ja','ja'],scopes=['0','all','all','all'],gender='all',count=10,strict=true,textbookOrder=false,showStem=true,blankRate=100,sessionStrict=true,queue=[],answerHistory=[],idx=0,started=false,answered=false;
+function opts(a,v){return a.map(([k,l])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}
+const hasGender=(m,x)=>x.gendered;
+function records(x){return x.forms.flatMap((a,t)=>{
+let gendered=hasGender(mode,x),number=gendered?t%2:t;
+if((mode===0||dirs[mode]!=='multi')&&scopes[mode]!=='all'&&+scopes[mode]!==number)return [];
+if(gendered&&dirs[mode]!=='multi'&&gender!=='all'&&+gender!==Math.floor(t/2))return [];
+return a.map((forms,i)=>({forms,t,i,label:mode===0?times[t]+'・'+persons[i]:(gendered?genders[Math.floor(t/2)]+'・':'')+['単数','複数'][number]+'・'+cases[i]})).filter(r=>r.forms.length);
+})}
+function pool(){let out=[];for(const x of data[mode].filter(a=>selected[mode].includes(a.la))){let rs=records(x);if(dirs[mode]==='fill'){if(rs.length)out.push({head:x.la,sub:x.ja+'・'+x.type,prompt:'空欄に語形を入力してください。',answer:'一覧表',fill:true,x,mode,rs,choices:null});}else if(dirs[mode]==='ja'){rs.forEach(r=>out.push({head:x.la,sub:x.ja+'・'+x.type,prompt:r.label,answer:r.forms.join(' ／ '),accepted:r.forms,x,mode,rs,t:r.t,i:r.i,choices:null}));}else if(dirs[mode]==='ja4'){
+for(const r of rs){
+const answer=r.forms[0];
+const accepted=new Set(r.forms.map(a=>norm(a,true)));
+// Prefer other forms in the selected range; supplement from the same lemma if needed.
+const candidates=uniq(rs.flatMap(a=>a.forms).map(a=>norm(a,true))).filter(a=>!accepted.has(a));
+const extra=uniq(x.forms.flat(2).map(a=>norm(a,true))).filter(a=>!accepted.has(a)&&!candidates.includes(a));
+const wrong=[...sh(candidates),...sh(extra)].slice(0,3).map(k=>x.forms.flat(2).find(f=>norm(f,true)===k)||k);
+if(wrong.length>=2)out.push({head:x.la,sub:x.ja+'・'+x.type,prompt:r.label,answer,accepted:r.forms,x,mode,rs,t:r.t,i:r.i,choices:sh([answer,...wrong]),forwardChoice:true});
+}
+}else{let map=new Map();rs.forEach(r=>r.forms.forEach(form=>{let k=norm(form,true);if(!map.has(k))map.set(k,{form,labels:[]});map.get(k).labels.push(r.label)}));let groups=[...map.values()];groups.forEach(g=>{let answer=uniq(g.labels).join(' ／ ');if(dirs[mode]==='multi'){out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:mode===0?'該当する時制・人称・数、または不定法をすべて選択してください。':hasGender(mode,x)?'該当する性・数・格をすべて選択してください。':'該当する格・数をすべて選択してください。',answer,multi:rs.map(r=>r.label),x,mode,rs,g});return;}let wrong=uniq(groups.filter(h=>h!==g).map(h=>uniq(h.labels).join(' ／ '))).filter(s=>s!==answer);if(wrong.length<3)wrong=uniq([...wrong,...rs.map(r=>r.label).filter(s=>!g.labels.includes(s))]).filter(s=>s!==answer);if(wrong.length<3)return;out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:mode===0?'該当する時制・人称・数、または不定法は？':hasGender(mode,x)?'該当する性・数・格は？':'該当する格・数は？',answer,choices:sh([answer,...sh(wrong).slice(0,3)]),x,mode,rs,g});});}}return out}
+function tabs(){$('tabs').innerHTML=modes.map((m,i)=>`<button type="button" data-mode="${i}" aria-pressed="${mode===i}" class="${mode===i?'active':''}">${m}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const nextMode=+b.dataset.mode;if(nextMode===mode)return;if(started&&idx<queue.length&&answerHistory.length<queue.length&&!window.confirm('現在のテストを終了しますか？\n実施中のテストと解答履歴は消去されます。'))return;mode=nextMode;started=false;queue=[];answerHistory=[];idx=0;answered=false;tabs();settings();render()})}
+const nounGroups=[['第1変化',['fābula']],['第2変化',['dominus','oppidum','puer','ager','deus']],['第3変化・子音幹',['lēx','labor','flūmen']],['第3変化・純粋i幹',['turris','Tiberis','mare']],['第3変化・混合i幹',['cīvis','urbs','os']]];
+function wordButton(x){return `<button type="button" data-word="${esc(x.la)}" style="font-family:Georgia,serif;font-size:17px">${esc(x.la)}${mode===2&&x.la!=='bonus'?'（'+esc(x.type.split('（')[0])+'）':''}</button>`}
+function wordList(){return mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div class="word-buttons">${words.map(w=>wordButton(data[1].find(x=>x.la===w))).join('')}</div></div>`).join(''):`<div class="word-buttons">${data[mode].map(wordButton).join('')}</div>`}
+function wordOverview(){return mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div lang="la">${words.join(' ／ ')}</div></div>`).join(''):data[mode].map(x=>x.la).join(' ／ ')}
+function settings(){$('settings').innerHTML=`<div class="panel"><div class="small">出題する${mode===0?'動詞':mode===2?'形容詞':mode===3?'代名詞':'名詞'}を選択</div><div id="words">${wordList()}</div><div class="row"><button type="button" id="all">全選択</button><button type="button" id="none">全解除</button></div><label for="dir" class="small field">出題形式</label><select id="dir">${opts([['ja','語形を入力する'],/* ['fill','一覧表穴埋め問題'], */['ja4','語形を選ぶ（選択式）'],['la',['時制・人称・数など','格・数','性・数・格','格・数・性など'][mode]+'を選ぶ（4択）'],['multi',['時制・人称・数など','格・数','性・数・格','格・数・性など'][mode]+'を選ぶ（一覧表・複数選択）']],dirs[mode])}</select><div id="blankRateLabel" class="field"><label for="blankRate" class="small">空欄の割合</label><select id="blankRate">${opts([100,75,50,25].map(n=>[n,n+'%']),blankRate)}</select></div><div class="row field"><div><label for="scope" class="small">${mode===0?'時制':'数'}</label><select id="scope">${opts(mode===0?[['all','全時制'],...times.map((t,i)=>[i,t])]:[['all','単数・複数'],[0,'単数のみ'],[1,'複数のみ']],scopes[mode])}</select></div><div><label for="count" class="small">問題数</label><select id="count">${opts([5,10,20,30,50,'all'].map(n=>[n,n==='all'?'全問題':n+'問']),count)}</select></div></div>${mode===2||mode===3?`<label for="gender" class="small">性</label><select id="gender">${opts([['all','全性'],...genders.map((g,i)=>[i,g])],gender)}</select>`:''}<label id="strictlabel"><input type="checkbox" id="strict" ${strict?'checked':''}> <span>長音記号を厳密に採点する</span></label><label id="stemLabel"><input type="checkbox" id="showStem" ${showStem?'checked':''}> <span>共通部分をあらかじめ入力する</span></label><fieldset id="textbookOrderLabel" class="field"><legend class="small">出題順</legend><label><input type="radio" name="questionOrder" id="randomOrder" value="random" ${!textbookOrder?'checked':''}> <span>ランダムで出題する</span></label><label><input type="radio" name="questionOrder" id="textbookOrder" value="textbook" ${textbookOrder?'checked':''}> <span>教科書順に出題する</span></label></fieldset><div id="note" class="small">選択式では常に長音記号を区別します。</div><div class="small" id="available"></div><button type="button" id="start" class="primary full">テストを開始</button></div>`;
+function update(){dirs[mode]=$('dir').value;if(mode!==0&&dirs[mode]==='multi'){$('scope').value='all';$('scope').disabled=true;}else{$('scope').disabled=false;scopes[mode]=$('scope').value;}if(mode===2||mode===3){$('gender').disabled=dirs[mode]==='multi';if(dirs[mode]==='multi')$('gender').value='all';else gender=$('gender').value;}count=$('count').value==='all'?'all':+$('count').value;blankRate=+$('blankRate').value;$('blankRateLabel').hidden=dirs[mode]!=='fill';strict=$('strict').checked;showStem=$('showStem').checked;$('stemLabel').hidden=dirs[mode]!=='ja';textbookOrder=$('textbookOrder').checked;$('textbookOrderLabel').hidden=!['ja','ja4'].includes(dirs[mode]);$('strictlabel').hidden=!['ja','fill'].includes(dirs[mode]);$('note').hidden=['ja','fill'].includes(dirs[mode]);$('words').querySelectorAll('button').forEach(b=>{let on=selected[mode].includes(b.dataset.word);b.className=on?'active':'';b.setAttribute('aria-pressed',on)});let n=pool().length;$('available').textContent='出題可能：'+n+'問'+(count!=='all'&&n<count?'（収録数が上限）':'');$('start').disabled=!n}
+$('words').querySelectorAll('button').forEach(b=>b.onclick=()=>{let a=selected[mode],w=b.dataset.word;selected[mode]=a.includes(w)?a.filter(x=>x!==w):[...a,w];update()});$('all').onclick=()=>{selected[mode]=data[mode].map(x=>x.la);update()};$('none').onclick=()=>{selected[mode]=[];update()};$('settings').querySelectorAll('select,input').forEach(el=>el.onchange=update);$('start').onclick=()=>{update();start()};update()}
+// Stem hints are editable prefixes, never a complete accepted answer.
+const nominalStems={fābula:'fābul',dominus:'domin',oppidum:'oppid',puer:'puer',ager:'agr',deus:'de',lēx:'lēg',labor:'labōr',flūmen:'flūmin',turris:'turr',Tiberis:'Tiber',mare:'mar',cīvis:'cīv',urbs:'urb',os:'oss',bonus:'bon',līber:'līber',pulcher:'pulchr'};
+const verbStems={amō:['amā','amā','amā','amāv'],moneō:['monē','monē','monē','monu'],regō:['reg','reg','reg','rēx'],capiō:['cap','cap','cap','cēp'],audiō:['audī','audī','audī','audīv'],sum:['','er','er','fu'],dō:['d','da','d','ded'],eō:['','ī','ī',''],ferō:['fer','fer','fer','tul']};
+function stemHint(q){
+  if(q.choices||q.multi||q.fill||!q.accepted)return '';
+  let stem=q.mode===0?verbStems[q.x.la]?.[q.t]:nominalStems[q.x.la];
+  if(q.mode===0&&q.t===0&&q.i===6)stem=({amō:'amā',moneō:'monē',regō:'reg',capiō:'cap',audiō:'audī',dō:'da',eō:'ī',ferō:'fer'})[q.x.la];
+  if(!stem)return '';
+  if(q.mode!==0&&!q.accepted.every(f=>f.startsWith(stem)))return '';
+  // Shortened surface stems (amō, amat, moneō etc.) retain their actual spelling.
+  const forms=q.accepted;
+  while(stem&&!forms.every(f=>f.startsWith(stem)&&f.length>stem.length)){
+    if(forms.some(f=>f===stem))return '';
+    stem=stem.slice(0,-1);
+  }
+  return stem||'';
+}
+function buildQueue(retry){
+  const questions=retry||pool();
+  if(!retry&&['ja','ja4'].includes(dirs[mode])&&textbookOrder){
+    if(mode===2)return [...questions].sort((a,b)=>data[2].indexOf(a.x)-data[2].indexOf(b.x)||a.t%2-b.t%2||Math.floor(a.t/2)-Math.floor(b.t/2)||a.i-b.i);
+    return questions;
+  }
+  return sh(questions);
+}
+function start(retry){let p=buildQueue(retry);if(!retry)sessionStrict=strict;queue=p.slice(0,retry||count==='all'?p.length:count).map(q=>({...q,stem:showStem?stemHint(q):'',choices:q.choices?sh(q.choices):null,...(q.fill&&!q.blanks?{blanks:sh(q.rs.map((r,i)=>i)).slice(0,Math.max(1,Math.round(q.rs.length*blankRate/100))).sort((a,b)=>a-b)}:{})}));idx=0;answerHistory=[];answered=false;started=true;$('settings-fold').open=false;render();if(queue.length)$('stats').scrollIntoView({block:'start',behavior:'auto'})}
+function gradeFill(q,values,skip=false){
+ if(answered)return;
+ if(!skip&&values.some(v=>!v.trim())){$('error').textContent='すべての空欄に解答を入力してください。';return;}
+ const cells=q.blanks.map((i,j)=>({i,value:values[j]||'',ok:!skip&&q.rs[i].forms.some(f=>norm(f,sessionStrict)===norm(values[j]||'',sessionStrict))}));
+ const ok=cells.every(c=>c.ok);answered=true;
+ answerHistory.push({q:{...q,answer:q.blanks.map(i=>q.rs[i].label+'：'+q.rs[i].forms.join(' / ')).join('；')},val:cells.map(c=>q.rs[c.i].label+'：'+(c.value||'未回答')).join('；'),ok,cells});
+ render();$('next')?.focus({preventScroll:true});
+}
+function grade(val,skip=false){if(answered||idx>=queue.length)return;if(!skip&&!val.trim()){let error=$('error');if(error)error.textContent=queue[idx].multi?'選択してください。':'解答を入力してください。';if($('answer'))$('answer').focus();return}let q=queue[idx];answered=true;let ok=!skip&&((q.choices||q.multi)?val===q.answer:q.accepted.some(a=>norm(a,sessionStrict)===norm(val,sessionStrict)));answerHistory.push({q,val,ok});render();$('next')?.focus({preventScroll:true})}
+function ref(q){let labels=q.mode===0?times:hasGender(q.mode,q.x)?genders.flatMap(g=>['単数','複数'].map(n=>g+'・'+n)):['単数','複数'],ts=uniq(q.rs.map(r=>r.t)),rows=q.mode===0?(ts.includes(0)?persons:persons.slice(0,6)):cases;return '<table><tr><th>'+(q.mode===0?'人称・法':'格')+'</th>'+ts.map(t=>`<th>${labels[t]}</th>`).join('')+'</tr>'+rows.map((r,i)=>`<tr><td>${r}</td>${ts.map(t=>`<td>${(q.x.forms[t][i]||[]).join(' / ')||'—'}</td>`).join('')}</tr>`).join('')+'</table>'}
+function macronPad(){return '<div class="small macron-hint">長音記号の入力補助</div><div class="macron-pad" role="group" aria-label="長母音を入力">'+[...'āēīōūȳ'].map(c=>`<button type="button" data-macron="${c}" aria-label="${c} を入力">${c}</button>`).join('')+'</div>'}
+function bindMacronPad(root,answer){
+  let start=answer.selectionStart??answer.value.length,end=answer.selectionEnd??start;
+  let composing=false,pending=[],flushTimer=null;
+  const remember=()=>{start=answer.selectionStart??answer.value.length;end=answer.selectionEnd??start;};
+  const insert=(text)=>{
+    if(!answer.isConnected||answer.disabled)return;
+    if(document.activeElement!==answer)answer.focus({preventScroll:true});
+    const a=Math.min(start,answer.value.length),b=Math.min(end,answer.value.length);
+    answer.setRangeText(text,a,b,'end');remember();
+    answer.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  const flush=()=>{
+    clearTimeout(flushTimer);flushTimer=null;
+    if(!pending.length||composing||!answer.isConnected)return;
+    remember();const text=pending.join('');pending=[];insert(text);
+    const hint=root.querySelector('.macron-hint');if(hint)hint.textContent='長音記号の入力補助';
+  };
+  answer.addEventListener('compositionstart',()=>{composing=true;});
+  answer.addEventListener('compositionend',()=>{composing=false;remember();if(pending.length){clearTimeout(flushTimer);flushTimer=setTimeout(flush,0);}});
+  answer.addEventListener('input',e=>{remember();if(e.isComposing)composing=true;});
+  for(const event of ['select','keyup','click','focus'])answer.addEventListener(event,remember);
+  root.querySelectorAll('[data-macron]').forEach(key=>{
+    const keepFocus=e=>{if(document.activeElement===answer){remember();e.preventDefault();}};
+    key.addEventListener('pointerdown',keepFocus);
+    key.addEventListener('mousedown',keepFocus);
+    key.addEventListener('click',()=>{
+      if(document.activeElement===answer)remember();
+      if(composing||pending.length){
+        pending.push(key.dataset.macron);
+        if(composing){const hint=root.querySelector('.macron-hint');if(hint)hint.textContent='変換を確定すると長母音が入力されます';}
+        else{clearTimeout(flushTimer);flushTimer=setTimeout(flush,0);}
+        return;
+      }
+      insert(key.dataset.macron);
+    });
+  });
+  return ()=>composing||pending.length>0;
+}
+function verbMulti(q,h){
+const activeTimes=times.filter(t=>q.rs.some(r=>times[r.t]===t));
+const activePersons=persons.filter(p=>activeTimes.some(t=>q.multi.includes(t+'・'+p)));
+return `<table class="compact-multi verb-multi" aria-label="時制・人称・数の複数選択"><thead><tr><th scope="col">人称・数</th>${activeTimes.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${activePersons.map((p,i)=>`<tr><th scope="row">${p}</th>${activeTimes.map(t=>{const a=t+'・'+p,mi=q.multi.indexOf(a);if(mi<0)return '<td class="absent">—</td>';const checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<td><label class="${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" aria-label="${esc(a)}" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}>${answered&&right?'<span class="mark" aria-hidden="true">✓</span>':''}</label></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function compactMulti(q,h){
+const nums=['単数','複数'];
+return `<table class="compact-multi" aria-label="性・数・格の複数選択"><colgroup><col class="case-col">${genders.map(()=>'<col><col>').join('')}</colgroup><thead><tr><th rowspan="2" scope="col">格</th>${genders.map(g=>`<th colspan="2" scope="colgroup" class="group-start">${g}</th>`).join('')}</tr><tr>${genders.map(()=>nums.map((n,j)=>`<th scope="col" class="${j===0?'group-start':''}">${n}</th>`).join('')).join('')}</tr></thead><tbody>${cases.map(c=>`<tr><th scope="row">${c}</th>${genders.map(g=>nums.map((n,j)=>{const a=g+'・'+n+'・'+c,mi=q.multi.indexOf(a),cl=j===0?'group-start':'';if(mi<0)return `<td class="${cl} absent">—</td>`;const checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<td class="${cl}"><label class="${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" aria-label="${esc(a)}" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}>${answered&&right?'<span class="mark" aria-hidden="true">✓</span>':''}</label></td>`}).join('')).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function renderProgress(total,correct){
+  $('stats').innerHTML=started&&queue.length?`<div class="row">${[['解答済み',total+'/'+queue.length],['正解数',correct],['正答率',(total?Math.round(correct/total*100):0)+'%']].map(([l,v])=>`<div class="stat"><div class="small">${l}</div><div class="num">${v}</div></div>`).join('')}</div><div class="track"><i style="width:${100*total/queue.length}%"></i></div>`:'';
+}
+function renderOverview(b){
+  $('settings-fold').open=true;
+  b.innerHTML=`<div class="panel"><b>${modes[mode]}</b><p class="small">${mode===0?'直説法の人称変化と現在不定法（規則動詞5語・不規則動詞4語）':mode===2?'男性・女性・中性の単数・複数6格（形容詞3語）':mode===3?'人称代名詞（egō̆・tū）、再帰代名詞（suī）、指示代名詞（is）の格変化':'単数・複数の6格（名詞15語）'}を練習します。${mode===3||mode===1?'存在しない格は出題しません。':''}</p><div>${wordOverview()}</div></div>`;
+}
+function renderAnswerHistory(){
+  return `<div class="panel"><b>解答履歴</b><table><tr><th>問題</th><th>解答</th><th>正解</th></tr>${answerHistory.map(h=>`<tr><td><span class="${h.ok?'good':'bad'}">${h.ok?'○':'×'}</span> ${esc(h.q.head)}<div class="small">${esc(h.q.x.la+'・'+h.q.prompt)}</div></td><td>${esc(h.val||'未回答')}</td><td>${esc(h.q.answer)}</td></tr>`).join('')}</table></div>`;
+}
+function renderResults(b,correct){
+  $('settings-fold').open=true;
+  let wrong=answerHistory.filter(h=>!h.ok);b.innerHTML=`<div class="panel center"><div class="small">テスト終了</div><div class="word">${correct} / ${queue.length}</div><div>正答率 ${Math.round(correct/queue.length*100)}%</div><button type="button" id="again" class="primary full">新しいテスト</button>${wrong.length?`<button type="button" id="retry" class="full">間違えた問題を復習（${wrong.length}問）</button>`:''}</div>${renderAnswerHistory()}`;$('again').onclick=()=>start();if(wrong.length)$('retry').onclick=()=>start(wrong.map(h=>h.q));
+}
+function renderFill(q,h){
+ const labels=q.mode===0?times:q.x.gendered?genders.flatMap(g=>['単数','複数'].map(n=>g+'・'+n)):['単数','複数'];
+ const cols=uniq(q.rs.map(r=>r.t));const rows=q.mode===0?(cols.includes(0)?persons:persons.slice(0,6)):cases;
+ return `<div style="overflow-x:auto"><table class="fill-table"><thead><tr><th>${q.mode===0?'人称・法':'格'}</th>${cols.map(t=>`<th>${labels[t]}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><th>${r}</th>${cols.map(t=>{const k=q.rs.findIndex(a=>a.t===t&&a.i===i);if(k<0)return '<td>—</td>';const a=q.rs[k];if(!q.blanks.includes(k))return `<td lang="la">${esc(a.forms.join(' / '))}</td>`;const c=h?.cells?.find(c=>c.i===k);return `<td><input type="text" data-fill="${k}" aria-label="${esc(a.label)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c?.value||'')}" ${answered?'disabled':''}>${answered?`<div class="${c?.ok?'good':'bad'} small">${c?.ok?'○':'×'} ${esc(a.forms.join(' / '))}</div>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>${answered?'':macronPad()+'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`;
+}
+function renderAnswer(q,h){
+  if(q.fill)return renderFill(q,h);
+  return q.multi?`${q.mode===0?verbMulti(q,h):hasGender(q.mode,q.x)?compactMulti(q,h):(hasGender(q.mode,q.x)?genders:['']).map((g,k)=>`<section>${g?`<h3 class="center">${g}</h3>`:''}<div class="multi-grid">${['単数','複数'].map((n,j)=>`<div><b>${n}</b>${cases.map((c,i)=>{let a=(hasGender(q.mode,q.x)?genders[k]+'・':'')+['単数','複数'][j]+'・'+c;let mi=q.multi.indexOf(a);if(mi<0)return `<label class="multi-item" style="opacity:.55">— ${c}（なし）</label>`;let checked=answered&&h.val.split(' ／ ').includes(a),right=q.g.labels.includes(a);return `<label class="multi-item ${answered?(right?'multi-ok':checked?'multi-ng':''):''}"><input type="checkbox" data-multi="${mi}" ${checked?'checked':''} ${answered?'disabled':''}> ${c}${answered&&right?' ✓':''}</label>`}).join('')}</div>`).join('')}</div></section>`).join('')}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`:q.choices?q.choices.map((a,i)=>`<button type="button" class="choice ${answered&&a===q.answer?'ok':answered&&a===h.val&&!h.ok?'ng':''}" data-i="${i}" ${answered?'disabled':''}>${i+1}. ${esc(a)}</button>`).join(''):`<input type="text" id="answer" aria-label="ラテン語の解答" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ラテン語を入力" value="${answered?esc(h.val):esc(q.stem||'')}" ${answered?'disabled':''}>${answered?'':macronPad()}${answered?'':'<div id="error" class="bad small" role="alert"></div><button type="button" id="grade" class="primary full">採点する</button>'}`;
+}
+function renderFeedback(q,h){
+ if(q.fill&&answered)return `<div aria-live="polite" class="center"><b class="${h.ok?'good':'bad'}">${h.cells.filter(c=>c.ok).length} / ${h.cells.length} 空欄正解</b><div class="small">${h.ok?'全問正解':'誤った空欄を確認してください。'}</div></div><button type="button" id="next" class="primary full">${idx+1===queue.length?'結果を見る':'次の問題'}</button>`;
+  return answered?`<div aria-live="polite" style="background:#8881;padding:12px;border-radius:8px;margin-top:12px"><b class="${h.ok?'good':'bad'}">${h.ok?'○ 正解':'× 不正解'}</b><div>正解：<b>${esc(q.answer)}</b></div>${q.accepted&&q.accepted.length>1?'<div class="small">別形：'+esc(q.accepted.join(' ／ '))+'（いずれも正しい語形）</div>':''}<details style="margin-top:8px"><summary>${q.mode===0?'動詞活用表':q.mode===2?'形容詞格変化表':q.mode===3?'代名詞格変化表':'名詞格変化表'}を確認</summary>${ref(q)}</details></div><button type="button" id="next" class="primary full">${idx+1===queue.length?'結果を見る':'次の問題'}</button>`:'<button type="button" id="skip" class="full">わからない（スキップ）</button>';
+}
+function renderQuestion(b,q,h){
+  b.innerHTML=`<div class="panel"><div class="small">QUESTION ${idx+1} / ${queue.length}</div><div class="word" lang="la">${esc(q.head)}</div><div class="small center">${esc(q.sub)}</div><div class="center" style="margin:16px 0;font-weight:600">${esc(q.prompt)}</div>${renderAnswer(q,h)}${renderFeedback(q,h)}</div>`;
+  bindQuestionEvents(b,q);
+}
+function bindQuestionEvents(b,q){
+ if(q.fill&&!answered){
+ const inputs=[...b.querySelectorAll('[data-fill]')];let active=inputs[0];let composing=false;let pending='';
+ const submit=()=>{if(!composing&&!pending)gradeFill(q,inputs.map(el=>el.value));};
+ inputs.forEach((el,i)=>{el.addEventListener('focus',()=>{active=el;});el.addEventListener('compositionstart',()=>{composing=true;});el.addEventListener('compositionend',()=>{composing=false;if(pending){const text=pending;pending='';setTimeout(()=>{if(el.isConnected){el.setRangeText(text,el.selectionStart,el.selectionEnd,'end');}},0);}});el.addEventListener('input',()=>{$('error').textContent='';});el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!composing){e.preventDefault();if(i+1<inputs.length)inputs[i+1].focus();else submit();}});});
+ b.querySelectorAll('[data-macron]').forEach(key=>{key.addEventListener('pointerdown',e=>e.preventDefault());key.addEventListener('mousedown',e=>e.preventDefault());key.onclick=()=>{if(composing){pending+=key.dataset.macron;return;}active.focus({preventScroll:true});active.setRangeText(key.dataset.macron,active.selectionStart,active.selectionEnd,'end');};});
+ $('grade').onclick=submit;$('skip').onclick=()=>gradeFill(q,inputs.map(el=>el.value),true);return;
+ }
+  if(answered){$('next').onclick=()=>{idx++;answered=false;render();const answer=$('answer')||b.querySelector('[data-fill]');if(answer&&!answer.disabled)answer.focus({preventScroll:true});else if(idx>=queue.length)$('again')?.focus({preventScroll:true})};}else{b.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>grade(q.choices[+el.dataset.i]));const answer=$('answer'),button=$('grade');if(q.multi&&button){button.onclick=()=>{let chosen=[...b.querySelectorAll('[data-multi]:checked')].map(el=>+el.dataset.multi).sort((a,b)=>a-b).map(i=>q.multi[i]);grade(chosen.join(' ／ '));};b.querySelectorAll('[data-multi]').forEach(el=>el.onchange=()=>{$('error').textContent='';});}if(answer&&button){if(q.stem)answer.setSelectionRange(answer.value.length,answer.value.length);const imeBusy=bindMacronPad(b,answer);const submitAnswer=()=>{if(!imeBusy())grade(answer.value)};button.onclick=submitAnswer;answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!imeBusy()){e.preventDefault();submitAnswer()}});answer.addEventListener('input',()=>{$('error').textContent=''})}$('skip').onclick=()=>grade('',true)}
+}
+function renderContent(){
+  const b=$('body');
+  const total=answerHistory.length;
+  const correct=answerHistory.filter(h=>h.ok).length;
+  renderProgress(total,correct);
+  if(!started){renderOverview(b);return;}
+  if(!queue.length){$('settings-fold').open=true;b.innerHTML='<div class="panel">出題可能な問題がありません。</div>';return;}
+  if(idx>=queue.length){renderResults(b,correct);return;}
+  renderQuestion(b,queue[idx],answered?answerHistory[total-1]:null);
+}
+function fixQuantity(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
+  while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement.closest('.quantity-variable,script,style,select,textarea')&&/[oi]\u0304\u0306|[ōī]\u0306/.test(n.data))nodes.push(n);}
+  for(const n of nodes){const frag=document.createDocumentFragment();let last=0;for(const m of n.data.matchAll(/([oi])\u0304\u0306|([ōī])\u0306/g)){frag.append(n.data.slice(last,m.index));const base=m[0].normalize('NFD')[0];const span=document.createElement('span');span.className='quantity-variable';span.innerHTML='<span aria-hidden="true">'+(base==='i'?'ı':base)+'</span><span class="quantity-source">'+m[0]+'</span><svg aria-hidden="true" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 2 Q12 12 19 2 M4 13 H20"/></svg>';frag.append(span);last=m.index+m[0].length;}frag.append(n.data.slice(last));n.replaceWith(frag);}
+}
+const originalSettings=settings;
+settings=function(){originalSettings();fixQuantity($('settings'))};
+function render(){
+  renderContent();
+  fixQuantity($('body'));
+}
+
+// Structural validation for future vocabulary additions. Does not verify Latin grammar.
+function validateStudyData(){
+  const errors=[];
+  const fail=(where,message)=>errors.push(`${where}: ${message}`);
+  const sources=sourceGroups;
+  const formPattern=/^[a-z]+(?:[\u0304\u0306][a-z]*)*$/i;
+  for(const [m,entries] of sources.entries()){
+    const seen=new Set();
+    for(const [index,entry] of entries.entries()){
+      const where=`${modes[m]} #${index+1}`;
+      if(!entry||typeof entry!=='object'||Array.isArray(entry)){fail(where,'オブジェクトではありません');continue;}
+      const {la,ja,type,pos,gendered,forms}=entry;
+      if(pos!==partOfSpeech[m])fail(where,'品詞が不正');
+      if(typeof gendered!=='boolean'||gendered!==(m===2||m===3&&la==='is'))fail(where,'性の設定が不正');
+      if(!forms||typeof forms!=='object'||Array.isArray(forms)){fail(where,'語形オブジェクトが不正');continue;}
+      const keys=rowKeys(entry);
+      if(Object.keys(forms).length!==keys.length||keys.some(k=>!Object.hasOwn(forms,k)))fail(where,'語形キーが不正');
+      const rows=keys.map(k=>forms[k]);
+      const label=where+' '+la;
+      if([la,ja,type].some(v=>typeof v!=='string'||!v.trim()))fail(label,'見出し語・意味・分類が不足');
+      if(typeof la==='string'){
+        const key=la.normalize('NFC').toLowerCase();
+        if(seen.has(key))fail(label,'見出し語の重複');
+        seen.add(key);
+      }
+      const allowed=m===0?[5]:m===1?[2]:m===2?[6]:[2,6];
+      if(!allowed.includes(rows.length))fail(label,'語形行数が不正: '+rows.length);
+      for(const [r,row] of rows.entries()){
+        const rowLabel=label+' 行'+(r+1);
+        const expected=m===0&&r===4?1:6;
+        if(typeof row!=='string'){fail(rowLabel,'語形行が文字列ではありません');continue;}
+        const cells=row.split(' ');
+        if(cells.length!==expected)fail(rowLabel,`語形数 ${cells.length}（期待値 ${expected}）`);
+        for(const [c,cell] of cells.entries()){
+          const pos=rowLabel+' 列'+(c+1);
+          const absent=m===1&&la==='Tiberis'&&r===1||m===3&&(la==='egō̆'&&c===1||la==='suī'&&c<2||rows.length===6&&c===1);
+          if(cell==='—'){if(!absent)fail(pos,'想定外の欠損格');continue;}
+          if(absent)fail(pos,'存在しない格に語形があります');
+          const variants=cell.split('/');
+          const keys=new Set();
+          for(const v of variants){
+            if(!formPattern.test(v.normalize('NFD')))fail(pos,'語形の文字または異形区切りが不正: '+v);
+            const key=norm(v,true);
+            if(keys.has(key))fail(pos,'異形の重複: '+v);
+            keys.add(key);
+          }
+        }
+      }
+    }
+  }
+  const grouped=nounGroups.flatMap(g=>g[1]);
+  for(const n of nouns)if(grouped.filter(w=>w===n.la).length!==1)fail(n.la,'名詞グループへの登録数が1ではありません');
+  for(const w of grouped)if(!nouns.some(n=>n.la===w))fail(w,'名詞グループに未登録の見出し語');
+  return errors;
+}
+function validateQuestionPool(){
+  const errors=[];
+  const saved={mode,selected,dirs,scopes,gender};
+  let checked=0;
+  try{
+    selected=data.map(a=>a.map(x=>x.la));
+    dirs=[...dirs];scopes=[...scopes];gender='all';
+    for(mode=0;mode<data.length;mode++){
+      for(const scope of ['all',...(mode===0?['0','1','2','3']:['0','1'])]){
+        for(const dir of ['ja','ja4','la','multi','fill']){
+          if(mode!==0&&dir==='multi'&&scope!=='all')continue;
+          scopes[mode]=scope;dirs[mode]=dir;
+          for(const q of pool()){
+            checked++;
+            const label=`${modes[mode]} / ${scope} / ${dir} / ${q.head} / ${q.prompt}`;
+            if(!q.answer)errors.push(label+': 正解なし');
+            if(q.choices){
+              if(!q.choices.includes(q.answer)||new Set(q.choices).size!==q.choices.length||q.choices.length<3||q.choices.length>4)errors.push(label+': 選択肢が不正');
+              if(q.forwardChoice&&q.choices.filter(c=>q.accepted.some(a=>norm(a,true)===norm(c,true))).length!==1)errors.push(label+': 正解となる異形が誤答に混入');
+            }
+            if(q.g){
+              const expected=uniq(q.rs.filter(r=>r.forms.some(f=>norm(f,true)===norm(q.head,true))).map(r=>r.label));
+              const actual=q.answer.split(' ／ ');
+              if(expected.length!==actual.length||expected.some(v=>!actual.includes(v)))errors.push(label+': 文法属性の正解が不一致');
+              if(q.multi&&actual.some(v=>!q.multi.includes(v)))errors.push(label+': 正解が選択表にありません');
+            }
+          }
+        }
+      }
+    }
+  }finally{({mode,selected,dirs,scopes,gender}=saved);}
+  return {errors,checked};
+}
+// Run structural checks at startup; run the larger quiz audit on demand via DevTools.
+function runStudyValidation(){
+  const errors=validateStudyData();
+  const result=errors.length?{errors,checked:0}:validateQuestionPool();
+  if(result.errors.length)console.error('Studia Latīna データ検証:',result.errors);
+  else console.info('Studia Latīna データ検証: 正常',result.checked+'問');
+  return result;
+}
+const studyDataErrors=validateStudyData();
+if(studyDataErrors.length)console.error('Studia Latīna データ検証:',studyDataErrors);
+
+tabs();settings();render();
+</script></body></html>

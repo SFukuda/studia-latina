@@ -392,7 +392,7 @@ function update(){dirs[mode]=$('dir').value;if(mode!==0&&dirs[mode]==='multi'){$
 $('words').querySelectorAll('button').forEach(b=>b.onclick=()=>{let a=selected[mode],w=b.dataset.word;selected[mode]=a.includes(w)?a.filter(x=>x!==w):[...a,w];update()});$('all').onclick=()=>{selected[mode]=data[mode].map(x=>x.la);update()};$('none').onclick=()=>{selected[mode]=[];update()};$('settings').querySelectorAll('select,input').forEach(el=>el.onchange=update);$('start').onclick=()=>{update();start()};update()}
 // Stem hints are editable prefixes, never a complete accepted answer.
 const nominalStems={fābula:'fābul',dominus:'domin',oppidum:'oppid',puer:'pue',ager:'ag',deus:'d',lēx:'lē',labor:'lab',flūmen:'flūm',turris:'turr',Tiberis:'Tiber',mare:'mar',cīvis:'cīv',urbs:'urb',os:'o',bonus:'bon',līber:'lībe',pulcher:'pulch'};
-const verbStems={amō:['amā','amā','amā','amāv'],moneō:['monē','monē','monē','monu'],regō:['reg','reg','reg','rēx'],capiō:['cap','cap','cap','cēp'],audiō:['audī','audī','audī','audīv'],sum:['','er','er','fu'],dō:['d','da','d','ded'],eō:['','ī','ī',''],ferō:['fer','fer','fer','tul']};
+const verbStems={amō:['am','amā','amā','amāv'],moneō:['mon','monē','monē','monu'],regō:['reg','reg','reg','rēx'],capiō:['cap','capi','capi','cēp'],audiō:['aud','audi','audi','audīv'],sum:['','er','er','fu'],dō:['d','da','da','ded'],eō:['','ī','ī',''],ferō:['fer','fer','fer','tul']};
 function stemHint(q){
   if(q.choices||q.multi||q.fill||!q.accepted)return '';
   let stem=q.mode===0?verbStems[q.x.la]?.[q.t]:nominalStems[q.x.la];

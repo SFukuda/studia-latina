@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studia Latīna Levia — Ēditiō 1.05</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studia Latīna Levia — Ēditiō 1.06</title>
 <style>
 :root{color-scheme:light dark;--green:#315c52;--line:#8885}*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:680px;margin:auto;padding:20px 14px;line-height:1.65}h1{font:30px Georgia,serif;margin:4px 0}button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid #8887;border-radius:8px;padding:10px;min-width:0}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}button.primary,button.active{background:var(--green);color:white;border-color:var(--green)}select,input[type=text]{width:100%}option{background:Canvas;color:CanvasText}.small{font-size:12px;opacity:.8}.panel{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.tabs{display:flex;gap:6px;margin:16px 0}.tabs button{flex:1;font-size:13px;padding:10px 3px}.full{width:100%;margin-top:9px}.word{font:38px Georgia,serif;text-align:center;margin:22px 0 5px;overflow-wrap:anywhere}.center{text-align:center}.choice{width:100%;text-align:left;margin-top:8px}.good{color:#22865d}.bad{color:#c94d45}button.ok{background:#29966c20;border-color:#29966c;opacity:1}button.ng{background:#d35d5520;border-color:#d35d55;opacity:1}.stat{text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px}.num{font-size:23px;font-weight:600}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:left;overflow-wrap:anywhere}label{display:block;margin:10px 0;font-size:13px}.field{margin-top:12px}summary{cursor:pointer}.track{height:5px;background:#8883;border-radius:5px;overflow:hidden;margin-top:10px}.track i{display:block;background:#438a74;height:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #438a74;outline-offset:2px}[hidden]{display:none!important}.multi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.multi-grid b{display:block;text-align:center}.multi-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:7px 0;cursor:pointer;font-size:14px}.multi-item input{width:19px;height:19px;accent-color:var(--green)}.multi-ok{background:#29966c20;border-color:#29966c}.multi-ng{background:#d35d5520;border-color:#d35d55}
 @media(max-width:520px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -21,7 +21,7 @@ label:has(input[type=checkbox]:checked), label:has(input[type=checkbox]:checked)
 
 .tense-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 10px}.save-settings{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.save-settings label,.save-settings label *{text-decoration:none!important}.save-settings input{accent-color:var(--green)}
 </style></head><body>
-<header><div class="small" style="letter-spacing:2px">Lingua Latīna · Ēditiō 1.05</div><h1>Studia Latīna Levia</h1><div class="small">ラテン語 語形変化トレーニング</div><div id="study-motto" hidden><p id="study-motto-latin" lang="la"></p><div id="study-motto-meta"><p id="study-motto-ja"></p><p id="study-motto-source"></p></div></div></header>
+<header><div class="small" style="letter-spacing:2px">Lingua Latīna · Ēditiō 1.06</div><h1>Studia Latīna Levia</h1><div class="small">ラテン語 語形変化トレーニング</div><div id="study-motto" hidden><p id="study-motto-latin" lang="la"></p><div id="study-motto-meta"><p id="study-motto-ja"></p><p id="study-motto-source"></p></div></div></header>
 <nav id="tabs" class="tabs" aria-label="学習モード"></nav><details id="settings-fold" open><summary>出題設定</summary><section id="settings"></section></details><div id="stats" aria-live="polite"></div><main id="body"></main>
 <section aria-labelledby="about-title" style="margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.7">
 <h2 id="about-title" style="font-size:14px;margin:0 0 8px">本ツールについて</h2>
@@ -181,6 +181,7 @@ const nouns=[
   },
   {
     la: "Tiberis", ja: "ティベリス川", type: "第3変化・男性（純粋i幹・固有名詞）", pos: "noun", gendered: false,
+    missing: {"plural": [0, 1, 2, 3, 4, 5]},
     nounGenders: [0], prefix: "Tiber", group: "第3変化・純粋i幹", mergeNomVoc: true,
     forms: {
       singular: "Tiberis Tiberis Tiberis Tiberī Tiberim Tiberī",
@@ -223,99 +224,289 @@ const nouns=[
 const verbs=[
   {
     la: "amō", ja: "愛する", type: "第1活用", pos: "verb", gendered: false,
-    forms: {
-      present: "amō amās amat amāmus amātis amant",
-      imperfect: "amābam amābās amābat amābāmus amābātis amābant",
-      future: "amābō amābis amābit amābimus amābitis amābunt",
-      perfect: "amāvī amāvistī amāvit amāvimus amāvistis amāvērunt/amāvēre",
-      infinitive: "amāre"
-    }
+    prefixes: {"present": "am", "imperfect": "amā", "future": "amā", "perfect": "amāv"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["amō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["amās"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["amat"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["amāmus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["amātis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["amant"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["amābam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["amābās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["amābat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["amābāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["amābātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["amābant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["amābō"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["amābis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["amābit"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["amābimus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["amābitis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["amābunt"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["amāvī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["amāvistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["amāvit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["amāvimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["amāvistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["amāvērunt","amāvēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["amāre"]}
+    ]
   },
   {
     la: "moneō", ja: "警告する", type: "第2活用", pos: "verb", gendered: false,
-    forms: {
-      present: "moneō monēs monet monēmus monētis monent",
-      imperfect: "monēbam monēbās monēbat monēbāmus monēbātis monēbant",
-      future: "monēbō monēbis monēbit monēbimus monēbitis monēbunt",
-      perfect: "monuī monuistī monuit monuimus monuistis monuērunt/monuēre",
-      infinitive: "monēre"
-    }
+    prefixes: {"present": "mon", "imperfect": "monē", "future": "monē", "perfect": "monu"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["moneō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["monēs"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["monet"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["monēmus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["monētis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["monent"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["monēbam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["monēbās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["monēbat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["monēbāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["monēbātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["monēbant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["monēbō"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["monēbis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["monēbit"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["monēbimus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["monēbitis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["monēbunt"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["monuī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["monuistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["monuit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["monuimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["monuistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["monuērunt","monuēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["monēre"]}
+    ]
   },
   {
     la: "regō", ja: "支配する", type: "第3活用", pos: "verb", gendered: false,
-    forms: {
-      present: "regō regis regit regimus regitis regunt",
-      imperfect: "regēbam regēbās regēbat regēbāmus regēbātis regēbant",
-      future: "regam regēs reget regēmus regētis regent",
-      perfect: "rēxī rēxistī rēxit rēximus rēxistis rēxērunt/rēxēre",
-      infinitive: "regere"
-    }
+    prefixes: {"present": "reg", "imperfect": "reg", "future": "reg", "perfect": "rēx"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["regō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["regis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["regit"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["regimus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["regitis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["regunt"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["regēbam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["regēbās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["regēbat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["regēbāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["regēbātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["regēbant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["regam"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["regēs"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["reget"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["regēmus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["regētis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["regent"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["rēxī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["rēxistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["rēxit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["rēximus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["rēxistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["rēxērunt","rēxēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["regere"]}
+    ]
   },
   {
     la: "capiō", ja: "捕らえる", type: "第3活用変則型（3b）", pos: "verb", gendered: false,
-    forms: {
-      present: "capiō capis capit capimus capitis capiunt",
-      imperfect: "capiēbam capiēbās capiēbat capiēbāmus capiēbātis capiēbant",
-      future: "capiam capiēs capiet capiēmus capiētis capient",
-      perfect: "cēpī cēpistī cēpit cēpimus cēpistis cēpērunt/cēpēre",
-      infinitive: "capere"
-    }
+    prefixes: {"present": "cap", "imperfect": "capi", "future": "capi", "perfect": "cēp"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["capiō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["capis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["capit"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["capimus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["capitis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["capiunt"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["capiēbam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["capiēbās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["capiēbat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["capiēbāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["capiēbātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["capiēbant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["capiam"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["capiēs"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["capiet"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["capiēmus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["capiētis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["capient"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["cēpī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["cēpistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["cēpit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["cēpimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["cēpistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["cēpērunt","cēpēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["capere"]}
+    ]
   },
   {
     la: "audiō", ja: "聞く", type: "第4活用", pos: "verb", gendered: false,
-    forms: {
-      present: "audiō audīs audit audīmus audītis audiunt",
-      imperfect: "audiēbam audiēbās audiēbat audiēbāmus audiēbātis audiēbant",
-      future: "audiam audiēs audiet audiēmus audiētis audient",
-      perfect: "audīvī audīvistī audīvit audīvimus audīvistis audīvērunt/audīvēre",
-      infinitive: "audīre"
-    }
+    prefixes: {"present": "aud", "imperfect": "audi", "future": "audi", "perfect": "audīv"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["audiō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["audīs"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["audit"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["audīmus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["audītis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["audiunt"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["audiēbam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["audiēbās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["audiēbat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["audiēbāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["audiēbātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["audiēbant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["audiam"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["audiēs"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["audiet"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["audiēmus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["audiētis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["audient"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["audīvī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["audīvistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["audīvit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["audīvimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["audīvistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["audīvērunt","audīvēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["audīre"]}
+    ]
   },
   {
     la: "sum", ja: "ある・いる", type: "不規則動詞", pos: "verb", gendered: false,
-    forms: {
-      present: "sum es est sumus estis sunt",
-      imperfect: "eram erās erat erāmus erātis erant",
-      future: "erō eris erit erimus eritis erunt",
-      perfect: "fuī fuistī fuit fuimus fuistis fuērunt/fuēre",
-      infinitive: "esse"
-    }
+    prefixes: {"present": "", "imperfect": "er", "future": "er", "perfect": "fu"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["sum"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["es"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["est"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["sumus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["estis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["sunt"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["eram"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["erās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["erat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["erāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["erātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["erant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["erō"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["eris"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["erit"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["erimus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["eritis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["erunt"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["fuī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["fuistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["fuit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["fuimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["fuistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["fuērunt","fuēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["esse"]}
+    ]
   },
   {
     la: "dō", ja: "与える", type: "不規則動詞", pos: "verb", gendered: false,
-    forms: {
-      present: "dō dās dat damus datis dant",
-      imperfect: "dabam dabās dabat dabāmus dabātis dabant",
-      future: "dabō dabis dabit dabimus dabitis dabunt",
-      perfect: "dedī dedistī dedit dedimus dedistis dedērunt/dedēre",
-      infinitive: "dare"
-    }
+    prefixes: {"present": "d", "imperfect": "da", "future": "da", "perfect": "ded"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["dō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["dās"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["dat"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["damus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["datis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["dant"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["dabam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["dabās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["dabat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["dabāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["dabātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["dabant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["dabō"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["dabis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["dabit"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["dabimus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["dabitis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["dabunt"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["dedī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["dedistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["dedit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["dedimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["dedistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["dedērunt","dedēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["dare"]}
+    ]
   },
   {
     la: "eō", ja: "行く", type: "不規則動詞", pos: "verb", gendered: false,
-    forms: {
-      present: "eō īs it īmus ītis eunt",
-      imperfect: "ībam ībās ībat ībāmus ībātis ībant",
-      future: "ībō ībis ībit ībimus ībitis ībunt",
-      perfect: "iī/īvī īstī/īvistī iit/īvit iimus/īvimus īstis/īvistis iērunt/īvērunt/iēre/īvēre",
-      infinitive: "īre"
-    }
+    prefixes: {"present": "", "imperfect": "ī", "future": "ī", "perfect": ""},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["eō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["īs"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["it"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["īmus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["ītis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["eunt"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["ībam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["ībās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["ībat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["ībāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["ībātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["ībant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["ībō"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["ībis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["ībit"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["ībimus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["ībitis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["ībunt"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["iī","īvī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["īstī","īvistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["iit","īvit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["iimus","īvimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["īstis","īvistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["iērunt","īvērunt","iēre","īvēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["īre"]}
+    ]
   },
   {
     la: "ferō", ja: "運ぶ・耐える", type: "不規則動詞", pos: "verb", gendered: false,
-    forms: {
-      present: "ferō fers fert ferimus fertis ferunt",
-      imperfect: "ferēbam ferēbās ferēbat ferēbāmus ferēbātis ferēbant",
-      future: "feram ferēs feret ferēmus ferētis ferent",
-      perfect: "tulī tulistī tulit tulimus tulistis tulērunt/tulēre",
-      infinitive: "ferre"
-    }
+    prefixes: {"present": "fer", "imperfect": "fer", "future": "fer", "perfect": "tul"},
+    conjugations: [
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"singular","forms":["ferō"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"singular","forms":["fers"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"singular","forms":["fert"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":1,"number":"plural","forms":["ferimus"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":2,"number":"plural","forms":["fertis"]},
+      {"mood":"indicative","voice":"active","tense":"present","person":3,"number":"plural","forms":["ferunt"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"singular","forms":["ferēbam"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"singular","forms":["ferēbās"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"singular","forms":["ferēbat"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":1,"number":"plural","forms":["ferēbāmus"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":2,"number":"plural","forms":["ferēbātis"]},
+      {"mood":"indicative","voice":"active","tense":"imperfect","person":3,"number":"plural","forms":["ferēbant"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"singular","forms":["feram"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"singular","forms":["ferēs"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"singular","forms":["feret"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":1,"number":"plural","forms":["ferēmus"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":2,"number":"plural","forms":["ferētis"]},
+      {"mood":"indicative","voice":"active","tense":"future","person":3,"number":"plural","forms":["ferent"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"singular","forms":["tulī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"singular","forms":["tulistī"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"singular","forms":["tulit"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":1,"number":"plural","forms":["tulimus"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":2,"number":"plural","forms":["tulistis"]},
+      {"mood":"indicative","voice":"active","tense":"perfect","person":3,"number":"plural","forms":["tulērunt","tulēre"]},
+      {"mood":"infinitive","voice":"active","tense":"present","person":null,"number":null,"forms":["ferre"]}
+    ]
   }
 ];
 const genders=['男性','女性','中性'];
 const adjectives=[
   {
     la: "bonus", ja: "良い", type: "第1・第2変化形容詞", pos: "adjective", gendered: true,
+    prefix: "bon",
     forms: {
       masculineSingular: "bonus bone bonī bonō bonum bonō",
       masculinePlural: "bonī bonī bonōrum bonīs bonōs bonīs",
@@ -327,6 +518,7 @@ const adjectives=[
   },
   {
     la: "līber", ja: "自由な", type: "puer型（eを保持）", pos: "adjective", gendered: true,
+    prefix: "lībe",
     forms: {
       masculineSingular: "līber līber līberī līberō līberum līberō",
       masculinePlural: "līberī līberī līberōrum līberīs līberōs līberīs",
@@ -338,6 +530,7 @@ const adjectives=[
   },
   {
     la: "pulcher", ja: "美しい", type: "ager型（eが脱落）", pos: "adjective", gendered: true,
+    prefix: "pulch",
     forms: {
       masculineSingular: "pulcher pulcher pulchrī pulchrō pulchrum pulchrō",
       masculinePlural: "pulchrī pulchrī pulchrōrum pulchrīs pulchrōs pulchrīs",
@@ -351,6 +544,7 @@ const adjectives=[
 const pronouns=[
   {
     la: "egō̆", ja: "私・私たち", type: "第1人称代名詞", pos: "pronoun", gendered: false,
+    missing: {"singular": [1], "plural": [1]},
     forms: {
       singular: "egō̆ — meī mihī̆ mē mē",
       plural: "nōs — nostrī/nostrum nōbīs nōs nōbīs"
@@ -365,6 +559,7 @@ const pronouns=[
   },
   {
     la: "suī", ja: "自分自身", type: "第3人称再帰代名詞", pos: "pronoun", gendered: false,
+    missing: {"singular": [0, 1], "plural": [0, 1]},
     forms: {
       singular: "— — suī sibī̆ sē/sēsē sē/sēsē",
       plural: "— — suī sibī̆ sē/sēsē sē/sēsē"
@@ -372,6 +567,7 @@ const pronouns=[
   },
   {
     la: "is", ja: "彼・彼女・それ", type: "指示代名詞", pos: "pronoun", gendered: true,
+    missing: {"masculineSingular": [1], "masculinePlural": [1], "feminineSingular": [1], "femininePlural": [1], "neuterSingular": [1], "neuterPlural": [1]},
     forms: {
       masculineSingular: "is — eius eī eum eō",
       masculinePlural: "eī/iī — eōrum eīs/iīs eōs eīs/iīs",
@@ -392,9 +588,17 @@ function rowKeys(entry){
   return entry.pos==='verb'?verbRowKeys:entry.gendered?genderRowKeys:numberRowKeys;
 }
 function normalizeEntry(entry){
-  const rows=rowKeys(entry).map(k=>entry.forms[k]);
-  const quizRows=entry.pos==='verb'?[rows[0]+' '+rows[4],...rows.slice(1,4)]:rows;
-  return {...entry,forms:quizRows.map(s=>s.split(' ').map(x=>x==='—'?[]:x.split('/')))};
+  if(entry.pos==='verb'){
+    const forms=verbRowKeys.slice(0,4).map(t=>Array.from({length:t==='present'?7:6},()=>[]));
+    for(const r of entry.conjugations){
+      const t=verbRowKeys.indexOf(r.tense);
+      if(r.voice!=='active'||t<0||t>3)continue;
+      if(r.mood==='indicative')forms[t][(r.number==='plural'?3:0)+r.person-1]=r.forms;
+      else if(r.mood==='infinitive'&&t===0)forms[0][6]=r.forms;
+    }
+    return {...entry,forms};
+  }
+  return {...entry,forms:rowKeys(entry).map(k=>entry.forms[k].split(' ').map(x=>x==='—'?[]:x.split('/')))};
 }
 const data=sourceGroups.map(group=>group.map(normalizeEntry));
 const modes=['動詞の活用','名詞の格変化','形容詞の格変化','代名詞の格変化','名詞・形容詞の一致（開発中）'];
@@ -424,25 +628,26 @@ const extra=uniq(x.forms.flat(2).map(a=>norm(a,true))).filter(a=>!accepted.has(a
 const wrong=[...sh(candidates),...sh(extra)].slice(0,3).map(k=>x.forms.flat(2).find(f=>norm(f,true)===k)||k);
 if(wrong.length>=2)out.push({head:x.la,sub:x.ja+'・'+x.type,prompt:r.label,answer,accepted:r.forms,x,mode:config.mode,rs,t:r.t,i:r.i,choices:sh([answer,...wrong]),forwardChoice:true});
 }
-}else{let map=new Map();rs.forEach(r=>r.forms.forEach(form=>{let k=norm(form,true);if(!map.has(k))map.set(k,{form,labels:[]});map.get(k).labels.push(r.label)}));let groups=[...map.values()];groups.forEach(g=>{let answer=uniq(g.labels).join(' ／ ');if(config.dirs[config.mode]==='multi'){out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:config.mode===0?'該当する時制・人称・数、または不定法をすべて選択してください。':hasGender(config.mode,x)?'該当する性・数・格をすべて選択してください。':'該当する格・数をすべて選択してください。',answer,multi:rs.map(r=>r.label),x,mode:config.mode,rs,g});return;}let wrong=uniq(groups.filter(h=>h!==g).map(h=>uniq(h.labels).join(' ／ '))).filter(s=>s!==answer);if(wrong.length<3)wrong=uniq([...wrong,...rs.map(r=>r.label).filter(s=>!g.labels.includes(s))]).filter(s=>s!==answer);if(wrong.length<3)return;out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:config.mode===0?'該当する時制・人称・数、または不定法は？':hasGender(config.mode,x)?'該当する性・数・格は？':'該当する格・数は？',answer,choices:sh([answer,...sh(wrong).slice(0,3)]),x,mode:config.mode,rs,g});});}}return out}
+}else{let map=new Map();rs.forEach(r=>r.forms.forEach(form=>{let k=norm(form,true);if(!map.has(k))map.set(k,{form,labels:[]});map.get(k).labels.push(r.label)}));let groups=[...map.values()];groups.forEach(g=>{let answer=uniq(g.labels).join(' ／ ');if(config.dirs[config.mode]==='multi'){out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:config.mode===0?'指定された出題範囲内で、該当する時制・人称・数、または不定法をすべて選択してください。':hasGender(config.mode,x)?'指定された出題範囲内で、該当する性・数・格をすべて選択してください。':'指定された出題範囲内で、該当する格・数をすべて選択してください。',answer,multi:rs.map(r=>r.label),x,mode:config.mode,rs,g});return;}let wrong=uniq(groups.filter(h=>h!==g).map(h=>uniq(h.labels).join(' ／ '))).filter(s=>s!==answer);if(wrong.length<3)wrong=uniq([...wrong,...rs.map(r=>r.label).filter(s=>!g.labels.includes(s))]).filter(s=>s!==answer);if(wrong.length<3)return;out.push({head:g.form,sub:x.la+'（'+x.ja+'）・'+x.type,prompt:config.mode===0?'指定された出題範囲内で、該当する時制・人称・数、または不定法は？':hasGender(config.mode,x)?'指定された出題範囲内で、該当する性・数・格は？':'指定された出題範囲内で、該当する格・数は？',answer,choices:sh([answer,...sh(wrong).slice(0,3)]),x,mode:config.mode,rs,g});});}}return out}
 function pool(){return generateQuestions(data,state);}
 function tabs(){$('tabs').innerHTML=modes.map((m,i)=>`<button type="button" data-mode="${i}" aria-pressed="${state.mode===i}" class="${state.mode===i?'active':''}">${m}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const nextMode=+b.dataset.mode;if(nextMode===state.mode)return;if(started&&idx<queue.length&&answerHistory.length<queue.length&&!window.confirm('現在のテストを終了しますか？\n実施中のテストと解答履歴は消去されます。'))return;state.mode=nextMode;started=false;queue=[];answerHistory=[];idx=0;answered=false;tabs();settings();render()})}
 const nounGroups=uniq(nouns.map(n=>n.group)).map(group=>[group,nouns.filter(n=>n.group===group).map(n=>n.la)]);
 function wordButton(x){return `<button type="button" data-word="${esc(x.la)}" style="font-family:Georgia,serif;font-size:17px">${esc(x.la)}${state.mode===2&&x.la!=='bonus'?'（'+esc(x.type.split('（')[0])+'）':''}</button>`}
 function wordList(){return state.mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div class="word-buttons">${words.map(w=>wordButton(data[1].find(x=>x.la===w))).join('')}</div></div>`).join(''):`<div class="word-buttons">${data[state.mode].map(wordButton).join('')}</div>`}
 function wordOverview(){return state.mode===1?nounGroups.map(([label,words])=>`<div class="noun-group"><div class="small noun-group-title">${label}</div><div lang="la">${words.join(' ／ ')}</div></div>`).join(''):data[state.mode].map(x=>x.la).join(' ／ ')}
-function settings(){if(state.mode===4){agreementSettings();return;}$('settings').innerHTML=`<div class="panel"><div class="small">出題する${state.mode===0?'動詞':state.mode===2?'形容詞':state.mode===3?'代名詞':'名詞'}を選択</div><div id="words">${wordList()}</div><div class="row"><button type="button" id="all">全選択</button><button type="button" id="none">全解除</button></div><label for="dir" class="small field">出題形式</label><select id="dir">${opts([['ja','語形を入力する'],['fill','一覧表穴埋め問題（開発中）'],['ja4','語形を選ぶ（選択式）'],['la',['時制・人称・数など','格・数','性・数・格','格・数・性など'][state.mode]+'を選ぶ（4択）'],['multi',['時制・人称・数など','格・数','性・数・格','格・数・性など'][state.mode]+'を選ぶ（一覧表・複数選択）']],state.dirs[state.mode])}</select><div id="blankRateLabel" class="field"><label for="blankRate" class="small">空欄の割合</label><select id="blankRate">${opts([100,75,50,25].map(n=>[n,n+'%']),state.prefs[state.mode].blankRate)}</select></div>${state.mode===0?tenseSettingsHTML():''}<div class="row field">${state.mode===0?'':`<div><label for="scope" class="small">数</label><select id="scope">${opts([['all','単数・複数'],[0,'単数のみ'],[1,'複数のみ']],state.dirs[state.mode]==='multi'?'all':state.scopes[state.mode])}</select></div>`}<div><label for="count" class="small">問題数</label><select id="count">${opts([5,10,20,30,50,'all'].map(n=>[n,n==='all'?'全問題':n+'問']),state.prefs[state.mode].count)}</select></div></div>${state.mode===2||state.mode===3?`<label for="gender" class="small">性</label><select id="gender">${opts([['all','全性'],...genders.map((g,i)=>[i,g])],state.prefs[state.mode].gender)}</select>`:''}${state.mode===1?`<label id="mergeNomVocLabel"><input type="checkbox" id="mergeNomVoc" ${state.mergeNomVoc?'checked':''}> <span>主格と呼格を統合する</span></label><div class="small">dominus・deus は統合の対象外です。</div>`:''}<label id="strictlabel"><input type="checkbox" id="strict" ${state.strict?'checked':''}> <span>長音記号を厳密に採点する</span></label><label id="stemLabel"><input type="checkbox" id="showStem" ${state.showStem?'checked':''}> <span>共通部分をあらかじめ入力する</span></label><fieldset id="textbookOrderLabel" class="field"><legend class="small">出題順</legend><label><input type="radio" name="questionOrder" id="randomOrder" value="random" ${!state.prefs[state.mode].textbookOrder?'checked':''}> <span>ランダムで出題する</span></label><label><input type="radio" name="questionOrder" id="textbookOrder" value="textbook" ${state.prefs[state.mode].textbookOrder?'checked':''}> <span>教科書順に出題する</span></label></fieldset><div id="note" class="small">選択式では常に長音記号を区別します。</div><div class="small" id="available"></div>${saveControlsHTML()}<button type="button" id="start" class="primary full">テストを開始</button></div>`;
+function refreshAvailability(){const n=pool().length,p=state.prefs[state.mode];$('available').textContent='出題可能：'+n+'問'+(state.mode!==4&&p.count!=='all'&&n<p.count?'（収録数が上限）':'');$('start').disabled=!n;}
+function renderRegularSettings(){ $('settings').innerHTML=`<div class="panel"><div class="small">出題する${state.mode===0?'動詞':state.mode===2?'形容詞':state.mode===3?'代名詞':'名詞'}を選択</div><div id="words">${wordList()}</div><div class="row"><button type="button" id="all">全選択</button><button type="button" id="none">全解除</button></div><label for="dir" class="small field">出題形式</label><select id="dir">${opts([['ja','語形を入力する'],['fill','一覧表穴埋め問題（開発中）'],['ja4','語形を選ぶ（選択式）'],['la',['時制・人称・数など','格・数','性・数・格','格・数・性など'][state.mode]+'を選ぶ（4択）'],['multi',['時制・人称・数など','格・数','性・数・格','格・数・性など'][state.mode]+'を選ぶ（一覧表・複数選択）']],state.dirs[state.mode])}</select><div id="blankRateLabel" class="field"><label for="blankRate" class="small">空欄の割合</label><select id="blankRate">${opts([100,75,50,25].map(n=>[n,n+'%']),state.prefs[state.mode].blankRate)}</select></div>${state.mode===0?tenseSettingsHTML():''}<div class="row field">${state.mode===0?'':`<div><label for="scope" class="small">数</label><select id="scope">${opts([['all','単数・複数'],[0,'単数のみ'],[1,'複数のみ']],state.dirs[state.mode]==='multi'?'all':state.scopes[state.mode])}</select></div>`}<div><label for="count" class="small">問題数</label><select id="count">${opts([5,10,20,30,50,'all'].map(n=>[n,n==='all'?'全問題':n+'問']),state.prefs[state.mode].count)}</select></div></div>${state.mode===2||state.mode===3?`<label for="gender" class="small">性</label><select id="gender">${opts([['all','全性'],...genders.map((g,i)=>[i,g])],state.prefs[state.mode].gender)}</select>`:''}${state.mode===1?`<label id="mergeNomVocLabel"><input type="checkbox" id="mergeNomVoc" ${state.mergeNomVoc?'checked':''}> <span>主格と呼格を統合する</span></label><div class="small">dominus・deus は統合の対象外です。</div>`:''}<label id="strictlabel"><input type="checkbox" id="strict" ${state.strict?'checked':''}> <span>長音記号を厳密に採点する</span></label><label id="stemLabel"><input type="checkbox" id="showStem" ${state.showStem?'checked':''}> <span>共通部分をあらかじめ入力する</span></label><fieldset id="textbookOrderLabel" class="field"><legend class="small">出題順</legend><label><input type="radio" name="questionOrder" id="randomOrder" value="random" ${!state.prefs[state.mode].textbookOrder?'checked':''}> <span>ランダムで出題する</span></label><label><input type="radio" name="questionOrder" id="textbookOrder" value="textbook" ${state.prefs[state.mode].textbookOrder?'checked':''}> <span>教科書順に出題する</span></label></fieldset><div id="note" class="small">選択式では常に長音記号を区別します。</div><div class="small" id="available"></div>${saveControlsHTML()}<button type="button" id="start" class="primary full">テストを開始</button></div>`;
+}
+function bindRegularSettings(){
 let lastFormat=state.dirs[state.mode];
-function update(){state.dirs[state.mode]=$('dir').value;if(state.mode!==0){const multi=state.dirs[state.mode]==='multi';$('scope').disabled=multi;if(multi)$('scope').value='all';else{if(lastFormat==='multi')$('scope').value=state.scopes[state.mode];state.scopes[state.mode]=$('scope').value;}}if(state.mode===2||state.mode===3){$('gender').disabled=state.dirs[state.mode]==='multi';if(state.dirs[state.mode]==='multi')$('gender').value='all';else{if(lastFormat==='multi')$('gender').value=state.prefs[state.mode].gender;$('gender').value||($('gender').value='all');state.prefs[state.mode].gender=$('gender').value;}}state.prefs[state.mode].count=$('count').value==='all'?'all':+$('count').value;state.prefs[state.mode].blankRate=+$('blankRate').value;if(state.mode===1)state.mergeNomVoc=$('mergeNomVoc').checked;$('blankRateLabel').hidden=state.dirs[state.mode]!=='fill';state.strict=$('strict').checked;state.showStem=$('showStem').checked;$('stemLabel').hidden=!['ja','fill'].includes(state.dirs[state.mode]);state.prefs[state.mode].textbookOrder=$('textbookOrder').checked;$('textbookOrderLabel').hidden=!['ja','ja4'].includes(state.dirs[state.mode]);$('strictlabel').hidden=!['ja','fill'].includes(state.dirs[state.mode]);$('note').hidden=['ja','fill'].includes(state.dirs[state.mode]);$('words').querySelectorAll('button').forEach(b=>{let on=state.selected[state.mode].includes(b.dataset.word);b.className=on?'active':'';b.setAttribute('aria-pressed',on)});let n=pool().length;$('available').textContent='出題可能：'+n+'問'+(state.prefs[state.mode].count!=='all'&&n<state.prefs[state.mode].count?'（収録数が上限）':'');$('start').disabled=!n;lastFormat=state.dirs[state.mode];updateTenseButtons();saveSettings();}
+function update(){state.dirs[state.mode]=$('dir').value;if(state.mode!==0){const multi=state.dirs[state.mode]==='multi';$('scope').disabled=multi;if(multi)$('scope').value='all';else{if(lastFormat==='multi')$('scope').value=state.scopes[state.mode];state.scopes[state.mode]=$('scope').value;}}if(state.mode===2||state.mode===3){$('gender').disabled=state.dirs[state.mode]==='multi';if(state.dirs[state.mode]==='multi')$('gender').value='all';else{if(lastFormat==='multi')$('gender').value=state.prefs[state.mode].gender;$('gender').value||($('gender').value='all');state.prefs[state.mode].gender=$('gender').value;}}state.prefs[state.mode].count=$('count').value==='all'?'all':+$('count').value;state.prefs[state.mode].blankRate=+$('blankRate').value;if(state.mode===1)state.mergeNomVoc=$('mergeNomVoc').checked;$('blankRateLabel').hidden=state.dirs[state.mode]!=='fill';state.strict=$('strict').checked;state.showStem=$('showStem').checked;$('stemLabel').hidden=!['ja','fill'].includes(state.dirs[state.mode]);state.prefs[state.mode].textbookOrder=$('textbookOrder').checked;$('textbookOrderLabel').hidden=!['ja','ja4'].includes(state.dirs[state.mode]);$('strictlabel').hidden=!['ja','fill'].includes(state.dirs[state.mode]);$('note').hidden=['ja','fill'].includes(state.dirs[state.mode]);$('words').querySelectorAll('button').forEach(b=>{let on=state.selected[state.mode].includes(b.dataset.word);b.className=on?'active':'';b.setAttribute('aria-pressed',on)});lastFormat=state.dirs[state.mode];updateTenseButtons();refreshAvailability();saveSettings();}
 $('words').querySelectorAll('button').forEach(b=>b.onclick=()=>{let a=state.selected[state.mode],w=b.dataset.word;state.selected[state.mode]=a.includes(w)?a.filter(x=>x!==w):[...a,w];update()});$('all').onclick=()=>{state.selected[state.mode]=data[state.mode].map(x=>x.la);update()};$('none').onclick=()=>{state.selected[state.mode]=[];update()};$('settings').querySelectorAll('select,input').forEach(el=>el.onchange=update);$('start').onclick=()=>{update();start()};if(state.mode===0)bindTenseButtons(update);bindSaveControls();update()}
 // Stem hints are editable prefixes, never a complete accepted answer.
-const nominalStems={bonus:'bon',līber:'lībe',pulcher:'pulch'};
-const nominalPrefix=x=>x.prefix??nominalStems[x.la]??'';
-const verbStems={amō:['am','amā','amā','amāv'],moneō:['mon','monē','monē','monu'],regō:['reg','reg','reg','rēx'],capiō:['cap','capi','capi','cēp'],audiō:['aud','audi','audi','audīv'],sum:['','er','er','fu'],dō:['d','da','da','ded'],eō:['','ī','ī',''],ferō:['fer','fer','fer','tul']};
+const nominalPrefix=x=>x.prefix??'';
 function stemHint(q){
   if(q.agreement)return q.agreement.kind==='adj'&&!q.choices?nominalPrefix(q.agreement.adj)||'':'';
   if(q.choices||q.multi||q.fill||!q.accepted)return '';
-  let stem=q.mode===0?verbStems[q.x.la]?.[q.t]:nominalPrefix(q.x);
+  let stem=q.mode===0?q.x.prefixes?.[verbRowKeys[q.t]]:nominalPrefix(q.x);
   if(!stem)return '';
   if(q.mode!==0&&!q.accepted.every(f=>f.startsWith(stem)))return '';
   // Shortened surface stems (amō, amat, moneō etc.) retain their actual spelling.
@@ -462,7 +667,8 @@ function buildQueue(dataset,config,retry){
   return sh(questions);
 }
 function prepareQueue(dataset,config,retry){const p=buildQueue(dataset,config,retry),prefs=config.prefs[config.mode];return p.slice(0,retry||prefs.count==='all'?p.length:prefs.count).map(q=>({...q,stem:config.showStem?stemHint(q):'',fillHints:q.fill?q.rs.map(r=>config.showStem?stemHint({x:q.x,mode:q.mode,t:r.t,i:r.i,accepted:r.forms}):''):undefined,...(q.agreement?.kind==='both'?{pairHints:[pairPrefix(q.agreement.noun,q.agreement.r.nf,config.showStem),pairPrefix(q.agreement.adj,q.agreement.r.af,config.showStem)]}:{}),choices:q.choices?sh(q.choices):null,...(q.fill&&!q.blanks?{blanks:sh(q.rs.map((r,i)=>i)).slice(0,Math.max(1,Math.round(q.rs.length*prefs.blankRate/100))).sort((a,b)=>a-b)}:{})}));}
-function start(retry){if(!retry||!sessionSettings)sessionSettings=copy(state);sessionStrict=sessionSettings.strict;queue=prepareQueue(data,sessionSettings,retry);idx=0;answerHistory=[];answered=false;started=true;$('settings-fold').open=false;render();if(queue.length)$('stats').scrollIntoView({block:'start',behavior:'auto'})}
+function hasUnfinishedTest(){return started&&idx<queue.length&&answerHistory.length<queue.length;}
+function start(retry){if(!retry&&hasUnfinishedTest()&&!window.confirm('現在のテストを終了して新しいテストを開始しますか？\n実施中のテストと解答履歴は消去されます。'))return;if(!retry||!sessionSettings)sessionSettings=copy(state);sessionStrict=sessionSettings.strict;queue=prepareQueue(data,sessionSettings,retry);idx=0;answerHistory=[];answered=false;started=true;$('settings-fold').open=false;render();if(queue.length)$('stats').scrollIntoView({block:'start',behavior:'auto'})}
 function matchesForm(forms,value,strictMode){return forms.some(f=>norm(f,strictMode)===norm(value,strictMode));}
 function evaluateAnswer(q,val,strictMode,skip=false){if(skip)return false;if(q.multi){const chosen=val.split(' ／ '),expected=uniq(q.g.labels);return chosen.length===expected.length&&new Set(chosen).size===chosen.length&&chosen.every(a=>expected.includes(a));}return q.choices?val===q.answer:matchesForm(q.accepted,val,strictMode);}
 function evaluateCells(q,values,strictMode,skip=false){return q.blanks.map((i,j)=>({i,value:values[j]||'',ok:!skip&&matchesForm(q.rs[i].forms,values[j]||'',strictMode)}));}
@@ -602,7 +808,7 @@ function generateAgreementQuestions(dataset,config){
   const base={x:adj,mode:4,rs,sub:noun.la+'（'+noun.ja+'）＋ '+adj.la+'（'+adj.ja+'）'};
   if(kind==='multi'){
    const groups=new Map();for(const r of rs)for(const f of r.forms){const k=norm(f,true);if(!groups.has(k))groups.set(k,{form:f,labels:[]});groups.get(k).labels.push(r.label);}
-   for(const g of groups.values())out.push({...base,head:g.form,prompt:'該当する性・数・格をすべて選択してください。',answer:uniq(g.labels).join(' ／ '),multi:genders.flatMap((genderLabel,gi)=>['単数','複数'].flatMap((numberLabel,ni)=>cases.map(c=>genderLabel+'・'+numberLabel+'・'+c))),g,agreement:{kind:'reverse',noun,adj}});
+   for(const g of groups.values())out.push({...base,head:g.form,prompt:'指定された出題範囲内で、該当する性・数・格をすべて選択してください。',answer:uniq(g.labels).join(' ／ '),multi:genders.flatMap((genderLabel,gi)=>['単数','複数'].flatMap((numberLabel,ni)=>cases.map(c=>genderLabel+'・'+numberLabel+'・'+c))),g,agreement:{kind:'reverse',noun,adj}});
   }else for(const r of rs){
    const agreement={kind:kind==='both'?'both':'adj',noun,adj,r};
    if(kind==='both'){out.push({...base,head:noun.la+' + '+adj.la,prompt:r.label,answer:r.nf.join(' / ')+' ＋ '+r.af.join(' / '),agreement});continue;}
@@ -614,15 +820,19 @@ function generateAgreementQuestions(dataset,config){
  return out;
 }
 function agreementPool(){return generateAgreementQuestions(data,state);}
-function agreementSettings(){
+function renderAgreementSettings(){
  const buttons=(items,chosen,key)=>items.map(x=>`<button type="button" data-${key}="${esc(x.la)}" class="${chosen.includes(x.la)?'active':''}" aria-pressed="${chosen.includes(x.la)}">${esc(x.la)}</button>`).join('');
  $('settings').innerHTML=`<div class="panel"><div class="small">出題する名詞を選択</div><div class="word-buttons">${buttons(data[1],state.agreementNouns,'noun')}</div><div class="row"><button id="allN">全選択</button><button id="noneN">全解除</button></div><div class="small field">出題する形容詞を選択</div><div class="word-buttons">${buttons(data[2],state.agreementAdjs,'adj')}</div><div class="row"><button id="allA">全選択</button><button id="noneA">全解除</button></div><label for="dir">出題形式</label><select id="dir">${opts([['ja','形容詞の語形を入力する'],['ja4','形容詞の語形を選ぶ（選択式）'],['both','名詞と形容詞の語形を入力する'],['multi','性・数・格を選ぶ（一覧表・複数選択）']],state.dirs[4])}</select><div class="row field"><div><label for="scope">数</label><select id="scope">${opts([['all','単数・複数'],[0,'単数のみ'],[1,'複数のみ']],state.scopes[4])}</select></div><div><label for="count">問題数</label><select id="count">${opts([5,10,20,30,50,'all'].map(n=>[n,n==='all'?'全問題':n+'問']),state.prefs[state.mode].count)}</select></div></div><label for="gender">性</label><select id="gender">${opts([['all','全性'],...genders.map((g,i)=>[i,g])],state.prefs[4].gender)}</select><label id="strictlabel"><input type="checkbox" id="strict" ${state.strict?'checked':''}> <span>長音記号を厳密に採点する</span></label><label id="stemLabel"><input type="checkbox" id="showStem" ${state.showStem?'checked':''}> <span>共通部分をあらかじめ入力する</span></label><fieldset id="textbookOrderLabel"><legend class="small">出題順</legend><label><input type="radio" name="questionOrder" id="randomOrder" ${!state.prefs[state.mode].textbookOrder?'checked':''}> ランダムで出題する</label><label><input type="radio" name="questionOrder" id="textbookOrder" ${state.prefs[state.mode].textbookOrder?'checked':''}> 教科書順に出題する</label></fieldset><div id="note" class="small">選択式では常に長音記号を区別します。</div><div id="available" class="small"></div>${saveControlsHTML()}<button id="start" class="primary full">テストを開始</button></div>`;
+}
+function bindAgreementSettings(){
  let lastFormat=state.dirs[4];
- const update=()=>{state.dirs[4]=$('dir').value;const multi=state.dirs[4]==='multi';$('scope').disabled=$('gender').disabled=multi;if(multi){$('scope').value='all';$('gender').value='all';}else{if(lastFormat==='multi'){$('scope').value=state.scopes[4];$('gender').value=state.prefs[4].gender;}state.scopes[4]=$('scope').value;state.prefs[4].gender=$('gender').value;}state.prefs[state.mode].count=$('count').value==='all'?'all':+$('count').value;state.strict=$('strict').checked;state.showStem=$('showStem').checked;state.prefs[state.mode].textbookOrder=$('textbookOrder').checked;const written=['ja','both'].includes(state.dirs[4]);$('strictlabel').hidden=$('stemLabel').hidden=!written;$('note').hidden=written;$('textbookOrderLabel').hidden=state.dirs[4]==='multi';let n=agreementPool().length;$('available').textContent='出題可能：'+n+'問';$('start').disabled=!n;lastFormat=state.dirs[4];saveSettings();};
+ const update=()=>{state.dirs[4]=$('dir').value;const multi=state.dirs[4]==='multi';$('scope').disabled=$('gender').disabled=multi;if(multi){$('scope').value='all';$('gender').value='all';}else{if(lastFormat==='multi'){$('scope').value=state.scopes[4];$('gender').value=state.prefs[4].gender;}state.scopes[4]=$('scope').value;state.prefs[4].gender=$('gender').value;}state.prefs[state.mode].count=$('count').value==='all'?'all':+$('count').value;state.strict=$('strict').checked;state.showStem=$('showStem').checked;state.prefs[state.mode].textbookOrder=$('textbookOrder').checked;const written=['ja','both'].includes(state.dirs[4]);$('strictlabel').hidden=$('stemLabel').hidden=!written;$('note').hidden=written;$('textbookOrderLabel').hidden=state.dirs[4]==='multi';lastFormat=state.dirs[4];refreshAvailability();saveSettings();};
  const root=$('settings');root.querySelectorAll('select,input').forEach(el=>el.onchange=update);
  for(const [key,items] of [['noun',data[1]],['adj',data[2]]]){const set=v=>{if(key==='noun')state.agreementNouns=v;else state.agreementAdjs=v;settings();};root.querySelectorAll('[data-'+key+']').forEach(el=>el.onclick=()=>{const a=key==='noun'?state.agreementNouns:state.agreementAdjs,w=el.dataset[key];set(a.includes(w)?a.filter(x=>x!==w):[...a,w]);});$('all'+(key==='noun'?'N':'A')).onclick=()=>set(items.map(x=>x.la));$('none'+(key==='noun'?'N':'A')).onclick=()=>set([]);}
  $('start').onclick=()=>{update();start();};bindSaveControls();update();
 }
+function agreementSettings(){renderAgreementSettings();bindAgreementSettings();}
+function settings(){if(state.mode===4)agreementSettings();else{renderRegularSettings();bindRegularSettings();}}
 function pairPrefix(x,forms,enabled){const p=nominalPrefix(x);return enabled&&forms.every(f=>f.startsWith(p)&&f.length>p.length)?p:'';}
 function renderAgreementBoth(q,h){const {noun,adj,r}=q.agreement;return `<div class="row">${[[noun,r.nf],[adj,r.af]].map(([x,forms],i)=>`<div><label for="pair${i}">${i?'形容詞':'名詞'}</label><input id="pair${i}" data-pair="${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(answered?h.pair[i]:q.pairHints[i])}" ${answered?'disabled':''}>${answered?`<div class="${h.pairOK[i]?'good':'bad'}">${h.pairOK[i]?'○':'×'} ${esc(forms.join(' / '))}</div>`:''}</div>`).join('')}</div>${answered?'':macronPad()+'<div id="error" class="bad small" role="alert"></div><button id="grade" class="primary full">採点する</button>'}`;}
 function gradeAgreementBoth(q,values,skip=false){if(answered)return;if(!skip&&values.some(v=>!v.trim())){$('error').textContent='両方の語形を入力してください。';return;}const pairOK=evaluatePair(q,values,sessionStrict,skip);answered=true;answerHistory.push({q,val:values.join(' ＋ '),ok:pairOK.every(Boolean),pair:values,pairOK});render();$('next')?.focus({preventScroll:true});}
@@ -638,6 +848,22 @@ function bindTableInputs(root,selector,gradeFn,skipFn){
  $('grade').onclick=submit;$('skip').onclick=()=>skipFn(values());
 }
 // Structural validation for future vocabulary additions. Does not verify Latin grammar.
+function validateVerbEntry(entry,where,fail,pattern){
+ const rs=entry.conjugations, seen=new Set();
+ if([entry.la,entry.ja,entry.type].some(v=>typeof v!=='string'||!v.trim()))fail(where,'見出し語等が不足');
+ if(!Array.isArray(rs)){fail(where,'動詞レコードが不正');return;}
+ for(const r of rs){
+  const key=[r.mood,r.voice,r.tense,r.person,r.number].join(':');
+  if(seen.has(key))fail(where,'動詞属性重複 '+key);seen.add(key);
+  if(r.voice!=='active'||!verbRowKeys.slice(0,4).includes(r.tense)||!(r.mood==='indicative'&&[1,2,3].includes(r.person)&&['singular','plural'].includes(r.number)||r.mood==='infinitive'&&r.tense==='present'&&r.person===null&&r.number===null))fail(where,'未対応または不正な動詞属性 '+key);
+  if(!Array.isArray(r.forms)||!r.forms.length||r.forms.some(f=>typeof f!=='string'||!pattern.test(f.normalize('NFD')))||new Set(r.forms.map(f=>norm(f,true))).size!==r.forms.length)fail(where,'語形不正 '+key);
+ }
+ for(const t of verbRowKeys.slice(0,4)){
+  if(typeof entry.prefixes?.[t]!=='string')fail(where,'共通部分不足 '+t);
+  for(const n of ['singular','plural'])for(const p of [1,2,3])if(!seen.has(['indicative','active',t,p,n].join(':')))fail(where,'動詞語形不足 '+t+n+p);
+ }
+ if(!seen.has(['infinitive','active','present',null,null].join(':')))fail(where,'現在不定法不足');
+}
 function validateStudyData(){
   const errors=[];
   const fail=(where,message)=>errors.push(`${where}: ${message}`);
@@ -650,7 +876,9 @@ function validateStudyData(){
       if(!entry||typeof entry!=='object'||Array.isArray(entry)){fail(where,'オブジェクトではありません');continue;}
       const {la,ja,type,pos,gendered,forms}=entry;
       if(pos!==partOfSpeech[m])fail(where,'品詞が不正');
-      if(typeof gendered!=='boolean'||gendered!==(m===2||m===3&&la==='is'))fail(where,'性の設定が不正');
+      if(typeof gendered!=='boolean'||(m===2&&!gendered)||((m===0||m===1)&&gendered))fail(where,'性の設定が不正');
+      if(m===0){if(seen.has(la))fail(where,'見出し語の重複');seen.add(la);validateVerbEntry(entry,where,fail,formPattern);continue;}
+      if(m===2&&typeof entry.prefix!=='string')fail(where,'共通部分が不正');
       if(!forms||typeof forms!=='object'||Array.isArray(forms)){fail(where,'語形オブジェクトが不正');continue;}
       if(m===1){
         if(!Array.isArray(entry.nounGenders)||!entry.nounGenders.length||entry.nounGenders.some(g=>![0,1,2].includes(g))||new Set(entry.nounGenders).size!==entry.nounGenders.length)fail(where,'名詞の性が不正');
@@ -659,6 +887,7 @@ function validateStudyData(){
       }
       const keys=rowKeys(entry);
       if(Object.keys(forms).length!==keys.length||keys.some(k=>!Object.hasOwn(forms,k)))fail(where,'語形キーが不正');
+      for(const [k,slots] of Object.entries(entry.missing??{}))if(!keys.includes(k)||!Array.isArray(slots)||slots.some(i=>!Number.isInteger(i)||i<0||i>5)||new Set(slots).size!==slots.length)fail(where,'欠損属性が不正');
       const rows=keys.map(k=>forms[k]);
       const label=where+' '+la;
       if([la,ja,type].some(v=>typeof v!=='string'||!v.trim()))fail(label,'見出し語・意味・分類が不足');
@@ -677,7 +906,7 @@ function validateStudyData(){
         if(cells.length!==expected)fail(rowLabel,`語形数 ${cells.length}（期待値 ${expected}）`);
         for(const [c,cell] of cells.entries()){
           const pos=rowLabel+' 列'+(c+1);
-          const absent=m===1&&la==='Tiberis'&&r===1||m===3&&(la==='egō̆'&&c===1||la==='suī'&&c<2||rows.length===6&&c===1);
+          const absent=entry.missing?.[rowKeys(entry)[r]]?.includes(c)??false;
           if(cell==='—'){if(!absent)fail(pos,'想定外の欠損格');continue;}
           if(absent)fail(pos,'存在しない格に語形があります');
           const variants=cell.split('/');

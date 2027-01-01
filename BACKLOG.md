@@ -21,9 +21,20 @@
 - Rōma
 - Athēnae
 - Corinthus
+- Brundisium
+- Delphī
+- Carthāgō
 - domus
 - rūs
 - humus
+- mīlitia
+
+#### 出題形式
+
+- 地格の語形を入力する。
+- 地格の語形を選ぶ。
+- 地格・対格・奪格を使い分ける。
+- 短文の穴埋め問題。
 
 #### 注意事項
 
